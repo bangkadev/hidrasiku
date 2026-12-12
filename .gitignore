@@ -1,0 +1,7 @@
+.DS_Store
+*.swp
+*~
+hidrasiku_app/.dart_tool/
+hidrasiku_app/build/
+hidrasiku_app/.flutter-plugins
+hidrasiku_app/.flutter-plugins-dependencies

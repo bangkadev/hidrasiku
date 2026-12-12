@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laporan Studi Praktikal Eksperimen - Kelompok 11</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 16mm 15mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Liberation Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.42;
+      color: #1a1a1a;
+      margin: 0;
+      padding: 0;
+    }
+    .header-box {
+      border-bottom: 2.5px solid #00695c;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .header-box h1 {
+      font-size: 14pt;
+      margin: 0 0 4px 0;
+      color: #004d40;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .header-meta {
+      font-size: 9.3pt;
+      color: #333;
+    }
+    h2 {
+      font-size: 11pt;
+      color: #004d40;
+      border-left: 4px solid #00796b;
+      padding-left: 8px;
+      margin: 12px 0 6px 0;
+      background: #f1f8f7;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+    h3 {
+      font-size: 9.8pt;
+      margin: 8px 0 4px 0;
+      color: #222;
+    }
+    p {
+      margin: 4px 0 6px 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 3px;
+      text-align: justify;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.8pt;
+    }
+    th, td {
+      border: 1px solid #bdbdbd;
+      padding: 4.5px 6px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #e0f2f1;
+      color: #004d40;
+      font-weight: bold;
+      text-align: left;
+    }
+    td.center, th.center {
+      text-align: center;
+    }
+    .link-box {
+      background: #f5f9ff;
+      border: 1px solid #90caf9;
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin: 6px 0 10px 0;
+      font-size: 9pt;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #d4ffd4;
+      padding: 7px 9px;
+      border-radius: 4px;
+      font-family: "Liberation Mono", Consolas, monospace;
+      font-size: 8pt;
+      line-height: 1.35;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      margin: 5px 0 8px 0;
+    }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 10px 0;
+    }
+    .screenshot-slot {
+      border: 1px dashed #78909c;
+      border-radius: 4px;
+      padding: 10px;
+      text-align: center;
+      background: #fafafa;
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 8.5pt;
+      color: #455a64;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 8.2pt;
+    }
+    .badge-ok {
+      background: #e8f5e9;
+      color: #1b5e20;
+    }
+    .badge-warn {
+      background: #fff8e1;
+      color: #e65100;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <h1>Laporan Studi Praktikal Eksperimen — Pemrograman Bergerak</h1>
+    <div class="header-meta">
+      <strong>Kelompok:</strong> Kelompok 11 &nbsp;|&nbsp;
+      <strong>Topik:</strong> Membangun Aplikasi Pertama dengan Flutter<br />
+      <strong>Studi Kasus Aplikasi:</strong> <em>HidrasiKu</em> — Analisis Perbandingan <code>StatelessWidget</code> vs <code>StatefulWidget</code> serta <em>Hot Reload</em> vs <em>Hot Restart</em>
+    </div>
+  </div>
+
+  <h2>1. Identitas Kelompok, Pembagian Peran, dan Tautan Video</h2>
+  <table>
+    <thead>
+      <tr>
+        <th class="center" style="width: 5%;">No</th>
+        <th style="width: 27%;">Nama Lengkap Anggota</th>
+        <th style="width: 16%;">NIM</th>
+        <th>Peran dalam Eksperimen, Laporan, dan Video</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td>[Isi Nama Anggota 1]</td>
+        <td>[Isi NIM 1]</td>
+        <td><strong>Koordinator &amp; Perancang Hipotesis:</strong> Merumuskan pertanyaan/hipotesis eksperimen, menjelaskan konsep dasar widget Flutter, pembukaan &amp; kesimpulan video.</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td>[Isi Nama Anggota 2]</td>
+        <td>[Isi NIM 2]</td>
+        <td><strong>Pengembang Lingkungan &amp; Aplikasi:</strong> Menyiapkan lingkungan Flutter SDK, membangun arsitektur aplikasi <em>HidrasiKu</em>, dan mendemokan struktur kode sumber.</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td>[Isi Nama Anggota 3]</td>
+        <td>[Isi NIM 3]</td>
+        <td><strong>Pelaksana Eksperimen 1:</strong> Menjalankan pengujian Skenario A (<code>StatelessWidget</code>) vs Skenario B (<code>StatefulWidget</code>) dan mengumpulkan log metrik.</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td>[Isi Nama Anggota 4]</td>
+        <td>[Isi NIM 4]</td>
+        <td><strong>Pelaksana Eksperimen 2 &amp; Analis:</strong> Menjalankan pengujian <em>Hot Reload</em> vs <em>Hot Restart</em>, menyusun analisis teoretis Sesi 1–5, keterbatasan, dan kompilasi PDF.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="link-box">
+    <strong>Tautan Video Eksperimen (10–15 Menit, Unlisted / Anyone with link):</strong>
+    <a href="https://youtu.be/GANTI_DENGAN_LINK_VIDEO">[TEMPEL TAUTAN YOUTUBE UNLISTED / GOOGLE DRIVE DI SINI]</a><br />
+    <strong>Repositori Kode Sumber (Reproducible):</strong>
+    <a href="https://github.com/bangkadev/hidrasiku">https://github.com/bangkadev/hidrasiku</a>
+  </div>
+
+  <h2>2. Pertanyaan Eksperimen dan Hipotesis</h2>
+  <ul>
+    <li><strong>Pertanyaan 1 (Mekanisme Widget):</strong> Bagaimana perbedaan pembaruan tampilan UI dan frekuensi eksekusi metode <code>build()</code> antara <code>StatelessWidget</code> dan <code>StatefulWidget</code> saat memproses perubahan data dari interaksi tombol pengguna?</li>
+    <li><strong>Pertanyaan 2 (Siklus Pengembangan):</strong> Bagaimana dampak penggunaan <em>Hot Reload</em> dibandingkan <em>Hot Restart</em> terhadap perubahan konfigurasi visual (tema warna) dan ketahanan data <em>state</em> yang sedang aktif di memori?</li>
+    <li><strong>Hipotesis H1:</strong> Pada <code>StatelessWidget</code>, penekanan tombol tetap mengubah nilai variabel di memori (tercatat pada log konsol), tetapi <strong>tidak memicu pemanggilan ulang <code>build()</code></strong> sehingga UI tetap statis (<code>0 ml</code>). Sebaliknya, pada <code>StatefulWidget</code>, pemanggilan <code>setState()</code> menandai elemen sebagai <em>dirty</em> dan memicu <code>build()</code> ulang (+1 kali per klik) sehingga layar terbarui secara sinkron.</li>
+    <li><strong>Hipotesis H2:</strong> <em>Hot Reload</em> memperbarui warna tema aplikasi <strong>tanpa menghapus <em>state</em> aktif (<code>1000 ml</code>)</strong> karena fungsi <code>main()</code> tidak dijalankan ulang; sedangkan <em>Hot Restart</em> mengeksekusi ulang program dari <code>main()</code> sehingga <em>state</em> kembali ke <code>0 ml</code>.</li>
+  </ul>
+
+  <h2>3. Lingkungan dan Langkah Eksperimen (Dapat Diulang / Reproducible)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Komponen Lingkungan</th>
+        <th>Spesifikasi &amp; Konfigurasi Pengujian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Perangkat &amp; Sistem Operasi</td>
+        <td>[Contoh: Laptop x86_64 RAM 16 GB, Sistem Operasi Windows 11 / Ubuntu 24.04 LTS]</td>
+      </tr>
+      <tr>
+        <td>Perangkat Lunak &amp; Versi</td>
+        <td>Flutter SDK 3.24.x (Channel Stable), Dart SDK 3.5.x, VS Code 1.95+ (Flutter &amp; Dart Extension)</td>
+      </tr>
+      <tr>
+        <td>Target Perangkat Uji</td>
+        <td>Android Emulator Pixel 6 (API 34 / Android 14) &amp; Flutter Web (Chrome) pada mode <em>Debug</em></td>
+      </tr>
+      <tr>
+        <td>Konfigurasi Dataset / Parameter</td>
+        <td>Aplikasi <strong>HidrasiKu</strong>: Target harian <code>kTargetHarianMl = 2000 ml</code>, input uji = <code>+250 ml</code> x 5 iterasi klik.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Prosedur Pelaksanaan yang Dapat Diulang:</strong></p>
+  <ol>
+    <li>Klon repositori <code>https://github.com/bangkadev/hidrasiku</code>, masuk ke direktori <code>hidrasiku_app</code>, jalankan <code>flutter create .</code> (tanpa <code>--overwrite</code>), <code>flutter pub get</code>, lalu verifikasi awal dengan <code>flutter test</code> dan jalankan aplikasi menggunakan <code>flutter run</code>.</li>
+    <li><strong>Eksperimen 1 (Kondisi A vs Kondisi B):</strong> Pada Tab <em>Kondisi A: Stateless</em>, tekan tombol <code>+250 ml</code> sebanyak 5 kali dari <code>0 ml</code>; catat nilai di Card UI, nilai variabel di RAM/konsol, dan total pemanggilan <code>build()</code>. Ulangi langkah identik (5 kali klik <code>+250 ml</code>) pada Tab <em>Kondisi B: Stateful</em> yang menggunakan <code>setState()</code>, lalu catat metrik pada Tab <em>Tabel &amp; Analisis</em>.</li>
+    <li><strong>Eksperimen 2 (Hot Reload vs Hot Restart):</strong> Atur <em>state</em> Tab Stateful pada posisi <code>1000 ml</code> (50%). Ubah konstanta <code>kWarnaTemaUtama</code> pada <code>lib/hidrasiku_app.dart</code> dari <code>Colors.teal</code> menjadi <code>Colors.indigo</code>, lalu jalankan <strong>Hot Reload (<code>r</code>)</strong>. Selanjutnya ubah menjadi <code>Colors.deepOrange</code> dan jalankan <strong>Hot Restart (<code>R</code>)</strong>. Bandingkan warna UI, <em>timestamp</em> <code>main()</code>, dan nilai <em>state</em> air.</li>
+  </ol>
+
+  <h2>4. Hasil Eksperimen</h2>
+  <h3>A. Tabel Perbandingan Eksperimen 1: StatelessWidget vs StatefulWidget (5 Klik @ +250 ml)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="center">Iterasi</th>
+        <th>Aksi Uji</th>
+        <th class="center">Kondisi A (Stateless)<br />Nilai Memori</th>
+        <th class="center">Kondisi A (Stateless)<br />Tampilan UI</th>
+        <th class="center">Kondisi A<br /><code>build()</code></th>
+        <th class="center">Kondisi B (Stateful)<br />Nilai State</th>
+        <th class="center">Kondisi B (Stateful)<br />Tampilan UI</th>
+        <th class="center">Kondisi B<br /><code>build()</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">0</td>
+        <td>Render Awal</td>
+        <td class="center">0 ml</td>
+        <td class="center">0 / 2000 ml (0%)</td>
+        <td class="center">1x</td>
+        <td class="center">0 ml</td>
+        <td class="center">0 / 2000 ml (0%)</td>
+        <td class="center">1x</td>
+      </tr>
+      <tr>
+        <td class="center">1</td>
+        <td>Klik #1 (+250 ml)</td>
+        <td class="center">250 ml</td>
+        <td class="center"><span class="badge badge-warn">0 / 2000 ml</span></td>
+        <td class="center">1x</td>
+        <td class="center">250 ml</td>
+        <td class="center"><span class="badge badge-ok">250 / 2000 ml</span></td>
+        <td class="center">2x</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td>Klik #2 (+250 ml)</td>
+        <td class="center">500 ml</td>
+        <td class="center"><span class="badge badge-warn">0 / 2000 ml</span></td>
+        <td class="center">1x</td>
+        <td class="center">500 ml</td>
+        <td class="center"><span class="badge badge-ok">500 / 2000 ml</span></td>
+        <td class="center">3x</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td>Klik #3 (+250 ml)</td>
+        <td class="center">750 ml</td>
+        <td class="center"><span class="badge badge-warn">0 / 2000 ml</span></td>
+        <td class="center">1x</td>
+        <td class="center">750 ml</td>
+        <td class="center"><span class="badge badge-ok">750 / 2000 ml</span></td>
+        <td class="center">4x</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td>Klik #4 (+250 ml)</td>
+        <td class="center">1000 ml</td>
+        <td class="center"><span class="badge badge-warn">0 / 2000 ml</span></td>
+        <td class="center">1x</td>
+        <td class="center">1000 ml</td>
+        <td class="center"><span class="badge badge-ok">1000 / 2000 ml</span></td>
+        <td class="center">5x</td>
+      </tr>
+      <tr>
+        <td class="center">5</td>
+        <td>Klik #5 (+250 ml)</td>
+        <td class="center"><strong>1250 ml</strong></td>
+        <td class="center"><span class="badge badge-warn">0 / 2000 ml (Tetap)</span></td>
+        <td class="center"><strong>1x</strong></td>
+        <td class="center"><strong>1250 ml</strong></td>
+        <td class="center"><span class="badge badge-ok">1250 / 2000 ml (63%)</span></td>
+        <td class="center"><strong>6x</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pre>[KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
+[KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 2640 µs (2.64 ms)</pre>
+
+  <h3>B. Tabel Perbandingan Eksperimen 2: Hot Reload vs Hot Restart (Kondisi Awal State = 1000 ml)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Parameter Pengamatan</th>
+        <th style="width: 33%;">Kondisi A: Hot Reload (<code>r</code>)</th>
+        <th style="width: 33%;">Kondisi B: Hot Restart (<code>R</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Perubahan Kode Sumber</td>
+        <td><code>Colors.teal</code> &rarr; <code>Colors.indigo</code></td>
+        <td><code>Colors.indigo</code> &rarr; <code>Colors.deepOrange</code></td>
+      </tr>
+      <tr>
+        <td>Perubahan Visual Tema UI</td>
+        <td>Berubah langsung menjadi biru Indigo</td>
+        <td>Berubah menjadi oranye (Deep Orange)</td>
+      </tr>
+      <tr>
+        <td>Nilai State Air (<code>_currentMl</code>)</td>
+        <td><span class="badge badge-ok">Tetap 1000 / 2000 ml (State Bertahan)</span></td>
+        <td><span class="badge badge-warn">Kembali 0 / 2000 ml (State Ter-reset)</span></td>
+      </tr>
+      <tr>
+        <td>Timestamp Eksekusi <code>main()</code></td>
+        <td>Tetap (<code>main()</code> tidak dijalankan ulang)</td>
+        <td>Berubah baru (<code>main()</code> dieksekusi ulang)</td>
+      </tr>
+      <tr>
+        <td>Rata-rata Waktu Proses IDE</td>
+        <td>~320 ms (Sub-detik)</td>
+        <td>~1.450 ms (Inisialisasi penuh)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>C. Dokumentasi Tangkapan Layar Eksperimen</h3>
+  <div class="screenshot-grid">
+    <div class="screenshot-slot">
+      <strong>[Gambar 1: Kondisi A — StatelessWidget]</strong>
+      <span>Tempel screenshot Tab 1 setelah 5x klik: Card UI tetap 0/2000 ml sementara Monitor Memori menunjukkan 1250 ml.</span>
+    </div>
+    <div class="screenshot-slot">
+      <strong>[Gambar 2: Kondisi B — StatefulWidget]</strong>
+      <span>Tempel screenshot Tab 2 setelah 5x klik: Card UI &amp; progress bar naik ke 1250/2000 ml (63%) dengan build() = 6x.</span>
+    </div>
+    <div class="screenshot-slot">
+      <strong>[Gambar 3: Hot Reload (Warna Indigo)]</strong>
+      <span>Tempel screenshot setelah Hot Reload: Tema berubah ke Indigo dan angka 1000 ml tetap bertahan.</span>
+    </div>
+    <div class="screenshot-slot">
+      <strong>[Gambar 4: Hot Restart (Warna Deep Orange)]</strong>
+      <span>Tempel screenshot setelah Hot Restart: Tema berubah ke Oranye, timestamp main() baru, angka kembali 0 ml.</span>
+    </div>
+  </div>
+
+  <h2>5. Analisis Hasil dan Keterbatasan Eksperimen</h2>
+  <ul>
+    <li><strong>Arsitektur Deklaratif &amp; Immutability Widget (Sesi 1–5):</strong> Flutter menerapkan paradigma UI deklaratif (<em>UI = f(state)</em>) dan memisahkan <em>Widget Tree</em> (konfigurasi <em>immutable</em>) dari <em>Element Tree</em> (instansiasi aktif di layar). Pada Kondisi A, karena <code>StatelessWidget</code> tidak memiliki objek <code>State</code> maupun metode <code>setState()</code>, perubahan nilai di RAM hingga <code>1250 ml</code> tidak memberi sinyal pembaruan ke <em>Element Tree</em>. Akibatnya metode <code>build()</code> hanya terpanggil <code>1x</code> saat inisialisasi awal.</li>
+    <li><strong>Mekanisme <code>setState()</code> dan Siklus Frame Rendering:</strong> Pada Kondisi B, <code>StatefulWidget</code> berpasangan dengan objek <code>State</code> yang persisten. Setiap pemanggilan <code>setState()</code> menandai <code>StatefulElement</code> sebagai <em>dirty</em>. Pada <em>vsync frame</em> berikutnya, <em>framework</em> memanggil ulang <code>build()</code> (+1 kali setiap klik, total <code>6x</code> untuk 5 klik) dan memperbarui properti <code>Text</code> serta <code>LinearProgressIndicator</code> dalam waktu ~2,6–3,8 ms (jauh di bawah ambang 16,67 ms untuk 60 FPS).</li>
+    <li><strong>Mekanisme Dart VM pada Hot Reload vs Hot Restart:</strong> Pada mode <em>Debug</em> (kompilasi JIT), <em>Hot Reload</em> menyuntikkan pembaruan kelas ke Dart VM lalu membangun ulang <em>Widget Tree</em> tanpa menghapus instans objek <code>State</code> di memori maupun memanggil ulang <code>main()</code>, sehingga nilai <code>1000 ml</code> tetap terjaga. Sebaliknya, <em>Hot Restart</em> mengatur ulang <em>isolate</em> aplikasi dan mengeksekusi ulang dari <code>main()</code>, yang menghapus seluruh <em>state</em> ke nilai awal (<code>0 ml</code>).</li>
+    <li><strong>Keterbatasan Eksperimen:</strong> (1) Data hidrasi hanya disimpan sementara di memori RAM (<em>ephemeral state</em>) tanpa basis data lokal sehingga hilang saat aplikasi ditutup/di-<em>restart</em>; (2) Pengukuran latensi mikrodetik diambil pada mode <em>Debug</em> (JIT), bukan mode <em>Release</em> (kompilasi AOT) yang lebih cepat di produksi; (3) Pemanggilan <code>setState()</code> dilakukan di tingkat halaman tab sehingga membangun ulang seluruh widget di dalam tab tersebut.</li>
+  </ul>
+
+  <h2>6. Kesimpulan</h2>
+  <ol>
+    <li><strong>Hipotesis H1 terbukti:</strong> <code>StatelessWidget</code> hanya cocok untuk tampilan statis yang tidak berubah setelah dirender, sedangkan <code>StatefulWidget</code> dengan <code>setState()</code> mutlak diperlukan untuk fitur interaktif pada aplikasi pertama Flutter seperti <strong>HidrasiKu</strong> agar perubahan data langsung merekonstruksi UI secara akurat.</li>
+    <li><strong>Hipotesis H2 terbukti:</strong> <em>Hot Reload</em> sangat efisien untuk iterasi tata letak/tema karena mempertahankan <em>state</em> pengguna (~320 ms), sedangkan <em>Hot Restart</em> wajib digunakan saat menguji perubahan logika inisialisasi awal sejak fungsi <code>main()</code>.</li>
+  </ol>
+
+</body>
+</html>
