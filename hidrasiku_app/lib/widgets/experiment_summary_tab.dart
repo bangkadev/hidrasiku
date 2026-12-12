@@ -103,7 +103,7 @@ class ExperimentSummaryTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text('• Judul Aktif: $kJudulAplikasi'),
+                      const Text('• Judul Aktif: $kJudulAplikasi'),
                       Text(
                         '• Waktu Eksekusi main(): ${m.formattedMainStartTime}',
                         style: const TextStyle(fontWeight: FontWeight.bold),
