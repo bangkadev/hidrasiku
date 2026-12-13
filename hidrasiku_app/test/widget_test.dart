@@ -9,7 +9,7 @@ void main() {
   });
 
   testWidgets(
-    'Eksperimen 1: Perbandingan perilaku UI StatelessWidget vs StatefulWidget',
+    'Eksperimen 1 & alur UX terpandu: StatelessWidget -> StatefulWidget -> Tabel',
     (WidgetTester tester) async {
       await tester.pumpWidget(const HidrasiKuApp());
 
@@ -26,28 +26,37 @@ void main() {
       await tester.tap(statelessAddBtn);
       await tester.pump();
 
-      // Bukti Hipotesis Kondisi A:
-      // Memori bertambah menjadi 750 ml, tetapi tampilan UI tetap 0 / 2000 ml
+      // Bukti Hipotesis Kondisi A: Memori = 750 ml, Layar UI tetap 0 / 2000 ml
       expect(ExperimentMetrics.instance.statelessMemoryMl, 750);
       expect(ExperimentMetrics.instance.statelessUiDisplayedMl, 0);
       expect(find.text('0 / 2000 ml'), findsOneWidget);
 
-      // --- SKENARIO B: Pindah ke Tab StatefulWidget ---
-      await tester.tap(find.text('Kondisi B: Stateful'));
+      // Verifikasi banner UX terpandu muncul & tombol pintas "Coba Stateful →" bekerja
+      final Finder goToStatefulBtn =
+          find.byKey(const Key('go_to_stateful_btn'));
+      expect(goToStatefulBtn, findsOneWidget);
+      await tester.ensureVisible(goToStatefulBtn);
+      await tester.tap(goToStatefulBtn);
       await tester.pumpAndSettle();
 
+      // --- SKENARIO B: StatefulWidget ---
       final Finder statefulAddBtn = find.byKey(const Key('stateful_add_250'));
-      await tester.tap(statefulAddBtn);
-      await tester.pump();
-      await tester.tap(statefulAddBtn);
-      await tester.pump();
-      await tester.tap(statefulAddBtn);
-      await tester.pump();
+      for (int i = 0; i < 4; i++) {
+        await tester.tap(statefulAddBtn);
+        await tester.pump();
+      }
 
-      // Bukti Hipotesis Kondisi B:
-      // Memori dan UI sama-sama berubah menjadi 750 / 2000 ml karena setState()
-      expect(ExperimentMetrics.instance.statefulMemoryMl, 750);
-      expect(ExperimentMetrics.instance.statefulUiDisplayedMl, 750);
+      // Bukti Hipotesis Kondisi B: Memori & UI sinkron di 1000 / 2000 ml
+      expect(ExperimentMetrics.instance.statefulMemoryMl, 1000);
+      expect(ExperimentMetrics.instance.statefulUiDisplayedMl, 1000);
+      expect(find.text('1000 / 2000 ml'), findsOneWidget);
+
+      // Verifikasi tombol koreksi -250 ml bekerja
+      final Finder subBtn = find.byKey(const Key('stateful_sub_250'));
+      await tester.ensureVisible(subBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(subBtn);
+      await tester.pump();
       expect(find.text('750 / 2000 ml'), findsOneWidget);
     },
   );

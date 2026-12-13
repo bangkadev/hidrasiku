@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../ui/theme/app_theme.dart';
 
 /// Satu kotak indikator telemetri bergaya instrumen presisi (angka tabular).
@@ -137,6 +138,61 @@ class TerminalLogConsole extends StatelessWidget {
                     fontFamily: 'monospace',
                     fontSize: 10.5,
                     color: Color(0xFF64748B),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Tooltip(
+                  message: 'Salin seluruh log konsol ke clipboard',
+                  child: InkWell(
+                    key: const Key('copy_logs_btn'),
+                    onTap: logs.isEmpty
+                        ? null
+                        : () {
+                            Clipboard.setData(
+                              ClipboardData(text: logs.reversed.join('\n')),
+                            );
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Log eksperimen berhasil disalin ke clipboard.',
+                                  ),
+                                  behavior: SnackBarBehavior.floating,
+                                  duration: Duration(seconds: 2),
+                                ),
+                              );
+                          },
+                    borderRadius: BorderRadius.circular(5),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 3,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Icon(
+                            Icons.copy_rounded,
+                            size: 12,
+                            color: logs.isEmpty
+                                ? const Color(0xFF475569)
+                                : const Color(0xFF94A3B8),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Salin',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w600,
+                              color: logs.isEmpty
+                                  ? const Color(0xFF475569)
+                                  : const Color(0xFFCBD5E1),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ],

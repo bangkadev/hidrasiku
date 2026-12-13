@@ -15,27 +15,34 @@ Repositori ini berisi seluruh perangkat eksperimen praktis **Kelompok 11** mengg
 
 ```text
 pemrograman_bergerak_kelompok11/
-├── hidrasiku_app/                  # Proyek utama aplikasi Flutter HidrasiKu
+├── hidrasiku_app/                  # Proyek lengkap aplikasi Flutter HidrasiKu (Web, Android, iOS, Desktop)
+│   ├── assets/images/
+│   │   └── hidrasiku_logo.png      # Logo resmi HidrasiKu (512x512 PNG)
 │   ├── lib/
 │   │   ├── main.dart               # Titik masuk main() & pencatat waktu inisialisasi
-│   │   ├── hidrasiku_app.dart      # Konfigurasi MaterialApp, tema warna, & 3 Tab uji
+│   │   ├── hidrasiku_app.dart      # Konfigurasi MaterialApp, tema warna, header logo, & 3 Tab uji
+│   │   ├── ui/theme/
+│   │   │   └── app_theme.dart      # Sistem tema instrumen hairline & target sentuh 48dp
 │   │   ├── models/
 │   │   │   └── experiment_metrics.dart    # Pengukur klik, memori, build(), & log konsol
 │   │   └── widgets/
-│   │       ├── stateless_hydration_tab.dart   # Kondisi A: Implementasi StatelessWidget
-│   │       ├── stateful_hydration_tab.dart    # Kondisi B: Implementasi StatefulWidget
-│   │       └── experiment_summary_tab.dart    # Tabel perbandingan real-time & log
+│   │       ├── hydration_vessel_gauge.dart    # CustomPainter gelas ukur 2.000 ml & 8 segmen gelas
+│   │       ├── telemetry_widgets.dart         # Grid telemetri tabular & terminal log (+ tombol Salin)
+│   │       ├── stateless_hydration_tab.dart   # Kondisi A: StatelessWidget + garis RAM oranye & Simulasi 5x
+│   │       ├── stateful_hydration_tab.dart    # Kondisi B: StatefulWidget + setState() & koreksi -250 ml
+│   │       └── experiment_summary_tab.dart    # Tabel perbandingan real-time & inspektor Hot Reload
 │   ├── test/
-│   │   └── widget_test.dart        # Pengujian otomatis (automated reproducibility test)
+│   │   └── widget_test.dart        # Pengujian otomatis eksperimen & alur UX terpandu
 │   └── pubspec.yaml
 ├── dokumentasi_eksperimen/
-│   ├── panduan_menjalankan_eksperimen.md  # SOP langkah demi langkah & daftar screenshot
+│   ├── panduan_menjalankan_eksperimen.md  # SOP langkah demi langkah
 │   ├── lembar_pencatatan_hasil.md         # Tabel hasil pengamatan & log konsol
-│   └── dartpad_single_file.dart           # Versi 1 file siap tempel ke DartPad / FlutLab
+│   ├── dartpad_single_file.dart           # Versi 1 file siap tempel ke DartPad / FlutLab
+│   └── ss1..ss5_*.png                     # 5 tangkapan layar asli hasil eksperimen
 ├── laporan/
 │   ├── laporan_kelompok_11.md             # Draf laporan lengkap (Markdown)
-│   ├── laporan_kelompok_11.html           # Template cetak A4 siap ekspor PDF (<= 6 hal)
-│   └── DRAFT_Laporan_Kelompok_11.pdf      # Pratinjau PDF (3-5 halaman)
+│   ├── laporan_kelompok_11.html           # Template cetak A4 berlogo siap ekspor PDF (<= 6 hal)
+│   └── DRAFT_Laporan_Kelompok_11.pdf      # Pratinjau PDF (4 halaman + 4 gambar eksperimen)
 └── video/
     └── naskah_video_10_15_menit.md        # Rundown & skrip bicara seluruh anggota (10-15 mnt)
 ```
@@ -47,10 +54,9 @@ pemrograman_bergerak_kelompok11/
 ### 1. Menggunakan Flutter SDK Lokal (VS Code / Android Studio)
 ```bash
 cd hidrasiku_app
-flutter create .        # Membuat folder runner platform (jangan gunakan --overwrite)
 flutter pub get
-flutter test            # Opsional: verifikasi otomatis skenario Stateless vs Stateful
-flutter run
+flutter test            # Verifikasi otomatis skenario Stateless vs Stateful & alur UX
+flutter run -d chrome   # Atau `flutter run` untuk perangkat Android / Emulator
 ```
 
 ### 2. Menggunakan Browser Tanpa Instalasi (DartPad / FlutLab)

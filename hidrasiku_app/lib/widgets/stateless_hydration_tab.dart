@@ -207,6 +207,17 @@ class StatelessHydrationTab extends StatelessWidget {
                   label: const Text('+500 ml (Botol)'),
                 ),
                 OutlinedButton.icon(
+                  key: const Key('stateless_sim_5x'),
+                  onPressed: () {
+                    for (int i = 0; i < 5; i++) {
+                      memoryBox.waterInMemoryMl += 250;
+                      ExperimentMetrics.instance.recordStatelessTap(250);
+                    }
+                  },
+                  icon: const Icon(Icons.bolt_rounded, size: 17),
+                  label: const Text('Simulasi 5x'),
+                ),
+                OutlinedButton.icon(
                   key: const Key('stateless_reset'),
                   onPressed: () {
                     memoryBox.waterInMemoryMl = 0;
@@ -216,6 +227,68 @@ class StatelessHydrationTab extends StatelessWidget {
                   label: const Text('Reset RAM'),
                 ),
               ],
+            ),
+            AnimatedBuilder(
+              animation: ExperimentMetrics.instance,
+              builder: (BuildContext context, Widget? child) {
+                final ExperimentMetrics m = ExperimentMetrics.instance;
+                if (m.statelessTapCount == 0) {
+                  return const SizedBox.shrink();
+                }
+                return Container(
+                  margin: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFFBEB),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFFDE68A)),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      const Icon(
+                        Icons.info_outline_rounded,
+                        size: 18,
+                        color: Color(0xFFB45309),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'RAM tercatat ${m.statelessMemoryMl} ml, tapi layar tetap 0 ml karena StatelessWidget tidak punya setState().',
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: Color(0xFF92400E),
+                            height: 1.35,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      TextButton(
+                        key: const Key('go_to_stateful_btn'),
+                        onPressed: () {
+                          DefaultTabController.of(context).animateTo(1);
+                        },
+                        style: TextButton.styleFrom(
+                          foregroundColor: const Color(0xFFB45309),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                        ),
+                        child: const Text(
+                          'Coba Stateful →',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),

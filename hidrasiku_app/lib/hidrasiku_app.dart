@@ -65,18 +65,13 @@ class HidrasiKuHomePage extends StatelessWidget {
                       children: <Widget>[
                         Row(
                           children: <Widget>[
-                            Container(
-                              width: 34,
-                              height: 34,
-                              decoration: BoxDecoration(
-                                color: scheme.primary,
-                                borderRadius: BorderRadius.circular(9),
-                              ),
-                              alignment: Alignment.center,
-                              child: const Icon(
-                                Icons.science_outlined,
-                                size: 18,
-                                color: Colors.white,
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(9),
+                              child: Image.asset(
+                                'assets/images/hidrasiku_logo.png',
+                                width: 36,
+                                height: 36,
+                                fit: BoxFit.cover,
                               ),
                             ),
                             const SizedBox(width: 11),
@@ -110,25 +105,29 @@ class HidrasiKuHomePage extends StatelessWidget {
                             AnimatedBuilder(
                               animation: ExperimentMetrics.instance,
                               builder: (BuildContext context, Widget? child) {
-                                return Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 9,
-                                    vertical: 5,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.canvasBg,
-                                    borderRadius: BorderRadius.circular(7),
-                                    border: Border.all(
-                                      color: AppTheme.hairlineBorder,
+                                return Tooltip(
+                                  message:
+                                      'Waktu awal eksekusi main() — tetap saat Hot Reload, berubah saat Hot Restart',
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 9,
+                                      vertical: 5,
                                     ),
-                                  ),
-                                  child: Text(
-                                    'main() ${ExperimentMetrics.instance.formattedMainStartTime}',
-                                    style: const TextStyle(
-                                      fontFamily: 'monospace',
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppTheme.inkSecondary,
+                                    decoration: BoxDecoration(
+                                      color: AppTheme.canvasBg,
+                                      borderRadius: BorderRadius.circular(7),
+                                      border: Border.all(
+                                        color: AppTheme.hairlineBorder,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      'main() ${ExperimentMetrics.instance.formattedMainStartTime}',
+                                      style: const TextStyle(
+                                        fontFamily: 'monospace',
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppTheme.inkSecondary,
+                                      ),
                                     ),
                                   ),
                                 );

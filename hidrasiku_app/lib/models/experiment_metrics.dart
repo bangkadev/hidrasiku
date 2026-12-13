@@ -80,9 +80,10 @@ class ExperimentMetrics extends ChangeNotifier {
     statefulMemoryMl = newTotalMl;
     statefulUiDisplayedMl = newTotalMl;
     lastRebuildMicros = rebuildMicros;
+    final String deltaText = addedMl >= 0 ? '+$addedMl ml' : '$addedMl ml';
     addLog(
       'KONDISI-B (Stateful)',
-      'Klik #$statefulTapCount (+$addedMl ml) -> Memori: $statefulMemoryMl ml | '
+      'Klik #$statefulTapCount ($deltaText) -> Memori: $statefulMemoryMl ml | '
           'Layar UI: $statefulUiDisplayedMl ml | Total build(): $statefulBuildCount | '
           'Durasi rebuild: $rebuildMicros µs',
     );

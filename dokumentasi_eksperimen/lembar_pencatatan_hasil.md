@@ -8,11 +8,11 @@ Gunakan lembar ini saat melakukan uji coba untuk mengisi angka aktual pada lapor
 
 | Komponen | Nilai / Versi (Sesuaikan dengan `flutter --version` laptop penguji) |
 | :--- | :--- |
-| Sistem Operasi | Windows 11 / Ubuntu 24.04 LTS / macOS *(pilih sesuai laptop demo)* |
-| Flutter SDK | Flutter 3.24.x (Channel Stable) |
-| Bahasa Dart | Dart 3.5.x |
-| IDE / Editor | Visual Studio Code + Flutter Extension |
-| Target Perangkat Uji | Android Emulator Pixel 6 (API 34 / Android 14) / Chrome Web |
+| Sistem Operasi | Ubuntu 26.04.1 LTS (`linux-x64`, Kernel `7.0.0-48-generic`) |
+| Flutter SDK | Flutter `3.50.3` (Channel Stable) |
+| Bahasa Dart | Dart `3.14.3` (DevTools `2.61.0`) |
+| IDE / Editor | Antigravity IDE / Visual Studio Code + Flutter Extension |
+| Target Perangkat Uji | Google Chrome `159.0.8154.58` (Flutter Web Debug) & Android SDK `36.0.0` |
 | Studi Kasus & Konfigurasi | Aplikasi **HidrasiKu** (`kTargetHarianMl = 2000`, `increment = +250 ml` x 5 klik) |
 
 ---

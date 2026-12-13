@@ -30,37 +30,48 @@ class HydrationVesselGauge extends StatelessWidget {
         ? (ghostMemoryMl! / math.max(1, targetMl)).clamp(0.0, 1.0)
         : null;
 
+    final int pct = (targetRatio * 100).round();
+    final String semanticText = ghostMemoryMl != null && ghostMemoryMl! > 0
+        ? 'Gelas ukur hidrasi: layar menampilkan $displayedMl dari $targetMl mililiter ($pct persen), sementara data di memori RAM sebesar $ghostMemoryMl mililiter.'
+        : 'Gelas ukur hidrasi: $displayedMl dari $targetMl mililiter ($pct persen).';
+
     if (!animate) {
-      return SizedBox(
-        width: 136,
-        height: 156,
-        child: CustomPaint(
-          painter: _BeakerPainter(
-            fillRatio: targetRatio,
-            ghostRatio: ghostRatio,
-            accentColor: accentColor,
+      return Semantics(
+        label: semanticText,
+        child: SizedBox(
+          width: 136,
+          height: 156,
+          child: CustomPaint(
+            painter: _BeakerPainter(
+              fillRatio: targetRatio,
+              ghostRatio: ghostRatio,
+              accentColor: accentColor,
+            ),
           ),
         ),
       );
     }
 
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: targetRatio),
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-      builder: (BuildContext context, double animatedRatio, Widget? child) {
-        return SizedBox(
-          width: 136,
-          height: 156,
-          child: CustomPaint(
-            painter: _BeakerPainter(
-              fillRatio: animatedRatio,
-              ghostRatio: ghostRatio,
-              accentColor: accentColor,
+    return Semantics(
+      label: semanticText,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween<double>(begin: 0, end: targetRatio),
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+        builder: (BuildContext context, double animatedRatio, Widget? child) {
+          return SizedBox(
+            width: 136,
+            height: 156,
+            child: CustomPaint(
+              painter: _BeakerPainter(
+                fillRatio: animatedRatio,
+                ghostRatio: ghostRatio,
+                accentColor: accentColor,
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

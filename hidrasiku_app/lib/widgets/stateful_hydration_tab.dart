@@ -47,6 +47,27 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
     });
   }
 
+  void _kurangiAir(int ml) {
+    if (_currentMl <= 0) return;
+    final Stopwatch stopwatch = Stopwatch()..start();
+    final int nextVal = (_currentMl - ml).clamp(0, 100000);
+
+    setState(() {
+      _currentMl = nextVal;
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      stopwatch.stop();
+      final int elapsed = stopwatch.elapsedMicroseconds;
+      _lastFrameMicrosNotifier.value = elapsed;
+      ExperimentMetrics.instance.recordStatefulTap(
+        addedMl: -ml,
+        newTotalMl: _currentMl,
+        rebuildMicros: elapsed,
+      );
+    });
+  }
+
   void _resetAir() {
     final Stopwatch stopwatch = Stopwatch()..start();
     setState(() {
@@ -239,13 +260,73 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                   label: const Text('+500 ml (Botol)'),
                 ),
                 OutlinedButton.icon(
+                  key: const Key('stateful_sub_250'),
+                  onPressed: _currentMl >= 250 ? () => _kurangiAir(250) : null,
+                  icon: const Icon(Icons.remove, size: 17),
+                  label: const Text('-250 ml'),
+                ),
+                OutlinedButton.icon(
                   key: const Key('stateful_reset'),
-                  onPressed: _resetAir,
+                  onPressed: _currentMl > 0 ? _resetAir : null,
                   icon: const Icon(Icons.restart_alt, size: 17),
-                  label: const Text('Reset (0 ml)'),
+                  label: const Text('Reset'),
                 ),
               ],
             ),
+            if (_currentMl >= 1000)
+              Container(
+                margin: const EdgeInsets.only(top: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  color: scheme.primaryContainer.withAlpha(110),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: scheme.primary.withAlpha(60)),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 18,
+                      color: scheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Data uji $_currentMl ml siap dibandingkan atau dipakai untuk uji Hot Reload vs Hot Restart.',
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          color: AppTheme.inkPrimary,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      key: const Key('go_to_summary_btn'),
+                      onPressed: () {
+                        DefaultTabController.of(context).animateTo(2);
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: scheme.primary,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                      ),
+                      child: const Text(
+                        'Lihat Tabel →',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),

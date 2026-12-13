@@ -45,7 +45,7 @@
 * **Konfigurasi Studi Kasus Unik (Kelompok 11):** Aplikasi **HidrasiKu** dengan parameter target harian `kTargetHarianMl = 2000 ml`, penambahan per klik `+250 ml` (1 gelas), sebanyak 5 kali klik berurutan.
 
 ### B. Langkah Eksperimen yang Dapat Diulang
-1. Mengunduh repositori `https://github.com/bangkadev/hidrasiku`, masuk ke folder `hidrasiku_app`, lalu menjalankan `flutter create .`, `flutter pub get`, dan `flutter run`.
+1. Mengunduh repositori `https://github.com/bangkadev/hidrasiku`, masuk ke folder `hidrasiku_app`, lalu menjalankan `flutter pub get`, `flutter test` (verifikasi otomatis), dan `flutter run -d chrome` atau ke perangkat Android.
 2. **Eksperimen 1 — Kondisi A (`StatelessWidget`):** Membuka Tab *Kondisi A: Stateless*, menekan tombol `+250 ml` sebanyak 5 kali dari posisi `0 ml`, lalu mencatat angka pada Card UI, angka pada Monitor Memori/*Debug Console*, dan jumlah panggilan `build()`.
 3. **Eksperimen 1 — Kondisi B (`StatefulWidget`):** Membuka Tab *Kondisi B: Stateful*, menekan tombol `+250 ml` sebanyak 5 kali melalui mekanisme `setState()`, lalu mencatat angka pada Card UI, jumlah panggilan `build()`, serta waktu *rebuild* dalam mikrodetik (`µs`).
 4. **Eksperimen 2 — *Hot Reload* vs *Hot Restart*:** Mengisi *state* pada Tab Stateful hingga `1000 ml` (4 klik). Pertama, mengubah `kWarnaTemaUtama` di `lib/hidrasiku_app.dart` dari `Colors.teal` ke `Colors.indigo` dan menjalankan **Hot Reload (`r`)**. Kedua, mengubah warna ke `Colors.deepOrange` dan menjalankan **Hot Restart (`R`)**. Mencatat status warna UI, *timestamp* `main()`, dan nilai *state* air.
@@ -67,8 +67,8 @@
 
 **Cuplikan Keluaran *Debug Console*:**
 ```text
-[15:49:03.973] [KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
-[15:49:04.305] [KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 11025 µs (11.03 ms)
+[18:02:32.881] [KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
+[18:02:33.333] [KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 24160 µs (Debug JIT)
 ```
 
 ### B. Perbandingan Eksperimen 2: *Hot Reload* vs *Hot Restart* (Dari Posisi State `1000 ml`)

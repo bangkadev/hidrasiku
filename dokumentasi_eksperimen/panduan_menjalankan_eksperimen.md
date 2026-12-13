@@ -12,20 +12,15 @@ Dokumen ini berisi prosedur langkah demi langkah (*reproducible steps*) untuk me
    flutter --version
    flutter doctor -v
    ```
-2. Masuk ke folder aplikasi dan bangun folder platform (`android/`, `web/`, dll.) tanpa menimpa kode di `lib/`:
+2. Masuk ke folder aplikasi, ambil dependensi, dan jalankan pengujian otomatis (*seluruh folder platform `android/`, `web/`, `ios/`, `linux/`, `windows/`, `macos/` sudah tersedia di repositori sehingga tidak perlu menjalankan `flutter create .` lagi*):
    ```bash
    cd hidrasiku_app
-   flutter create .
    flutter pub get
-   ```
-   *(Catatan: Jangan tambahkan flag `--overwrite` saat menjalankan `flutter create .` agar kode di `lib/` dan `test/` tidak tertimpa template standar).*
-3. Jalankan pengujian otomatis (*automated verification*) untuk memastikan logika eksperimen berjalan valid:
-   ```bash
    flutter test
    ```
-4. Jalankan aplikasi di Emulator Android, Perangkat Fisik Android, atau Chrome:
+3. Jalankan aplikasi di Google Chrome atau HP Android (via kabel USB / Emulator):
    ```bash
-   flutter run
+   flutter run -d chrome
    ```
 
 ### Opsi 2: Menjalankan Tanpa Install Lokal (FlutLab.io / Project IDX / DartPad)
@@ -43,12 +38,12 @@ Dokumen ini berisi prosedur langkah demi langkah (*reproducible steps*) untuk me
 1. **Kondisi A (`StatelessWidget`):**
    * Buka aplikasi pada **Tab 1 (`Kondisi A: Stateless`)**.
    * Catat nilai awal di layar (`0 / 2000 ml`) dan jumlah pemanggilan `build()` awal (`1x`).
-   * Tekan tombol **`+250 ml (Gelas)`** sebanyak **5 kali berturut-turut**.
+   * Tekan tombol **`+250 ml (Gelas)`** sebanyak **5 kali berturut-turut** *(atau gunakan tombol cepat **`Simulasi 5x`**)*.
    * Amati dan catat:
-     * Teks utama pada Card UI (`0 / 2000 ml` — tidak berubah).
-     * Nilai pada panel *Monitor Memori* dan *Debug Console* (`1250 ml` — berubah di RAM).
+     * Gelas ukur & teks utama (`0 / 2000 ml` — tidak berubah), sementara **garis putus-putus oranye** pada gelas ukur & kotak *DATA DI MEMORI RAM* naik ke `1250 ml`.
+     * Muncul banner panduan dengan tombol pintas **`Coba Stateful →`**.
      * Jumlah pemanggilan `StatelessWidget.build()` (`1x` — tidak bertambah).
-   * **Ambil Screenshot 1:** Tampilan Tab 1 setelah 5 kali klik beserta output *Debug Console*.
+   * **Screenshot 1 (`ss1_kondisi_a_stateless.png`):** Sudah tersimpan otomatis di folder ini.
 
 2. **Kondisi B (`StatefulWidget` + `setState`):**
    * Pindah ke **Tab 2 (`Kondisi B: Stateful`)**.

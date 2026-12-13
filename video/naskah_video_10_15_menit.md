@@ -54,8 +54,8 @@
 >
 > **2. Tunjukkan Struktur Kode di `hidrasiku_app/lib/`:**
 > * Buka `lib/main.dart`: *"Titik masuk aplikasi berada di `main.dart` yang mencatat waktu eksekusi `main()` lalu memanggil `runApp(const HidrasiKuApp())`."*
-> * Buka `lib/hidrasiku_app.dart`: *"Di sini kami menggunakan `MaterialApp`, `DefaultTabController`, `Scaffold`, dan `AppBar` dengan tiga tab pengujian."*
-> * Tunjukkan sekilas perbedaan kode `stateless_hydration_tab.dart` (properti `final`, mengubah memori tanpa `setState`) dan `stateful_hydration_tab.dart` (memiliki kelas `State`, variabel `_currentMl`, dan metode `_tambahAir()` yang membungkus perubahan data di dalam `setState()`).
+> * Buka `lib/hidrasiku_app.dart` & `lib/ui/theme/app_theme.dart`: *"Di sini kami menerapkan tema terpusat `AppTheme`, logo aplikasi HidrasiKu, `DefaultTabController`, serta layout adaptif menggunakan `LayoutBuilder` (2 kolom di layar desktop dan 1 kolom di layar HP)."*
+> * Tunjukkan `lib/widgets/hydration_vessel_gauge.dart` (tabung gelas ukur 2.000 ml menggunakan `CustomPainter`), `stateless_hydration_tab.dart`, dan `stateful_hydration_tab.dart` (`setState()`).
 
 ---
 
@@ -67,8 +67,8 @@
 > **1. Demo Kondisi A (`StatelessWidget`):**
 > * Pastikan berada di **Tab 1 (`Kondisi A: Stateless`)**.
 > * *"Kita lihat kondisi awal: tampilan Card UI menunjukkan `0 / 2000 ml` dan metode `build()` baru dipanggil `1 kali` saat render awal. Sekarang saya tekan tombol `+250 ml` sebanyak **5 kali**."*
-> * Klik 5 kali perlahan: 1, 2, 3, 4, 5.
-> * Tunjuk ke layar aplikasi & *Debug Console*: *"Perhatikan hasilnya! Di Debug Console dan panel monitor memori tercatat data di RAM sudah naik menjadi **1250 ml**, namun angka utama pada Card UI `StatelessWidget` **tetap terkunci di 0 / 2000 ml**, dan jumlah pemanggilan `build()` tetap **1 kali**."*
+> * Klik 5 kali perlahan (atau klik tombol **`Simulasi 5x`**).
+> * Tunjuk ke layar aplikasi & `debug_console`: *"Perhatikan hasilnya! Pada kotak **DATA DI MEMORI RAM** dan garis putus-putus oranye di gelas ukur terlihat nilai sudah naik ke **1250 ml**, namun air dan angka utama pada UI `StatelessWidget` **tetap kosong di 0 / 2000 ml**, dan `TOTAL BUILD()` tetap **1x**. Sekarang kita klik tombol pintas **`Coba Stateful →`** untuk membandingkan langsung."*
 >
 > **2. Demo Kondisi B (`StatefulWidget`):**
 > * Klik pindah ke **Tab 2 (`Kondisi B: Stateful`)**.

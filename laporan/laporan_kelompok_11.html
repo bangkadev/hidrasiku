@@ -23,6 +23,15 @@
       border-bottom: 2.5px solid #00695c;
       padding-bottom: 8px;
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      flex-shrink: 0;
     }
     .header-box h1 {
       font-size: 14pt;
@@ -150,11 +159,14 @@
 <body>
 
   <div class="header-box">
-    <h1>Laporan Studi Praktikal Eksperimen — Pemrograman Bergerak</h1>
-    <div class="header-meta">
-      <strong>Kelompok:</strong> Kelompok 11 &nbsp;|&nbsp;
-      <strong>Topik:</strong> Membangun Aplikasi Pertama dengan Flutter<br />
-      <strong>Studi Kasus Aplikasi:</strong> <em>HidrasiKu</em> — Analisis Perbandingan <code>StatelessWidget</code> vs <code>StatefulWidget</code> serta <em>Hot Reload</em> vs <em>Hot Restart</em>
+    <img class="header-logo" src="../hidrasiku_app/assets/images/hidrasiku_logo.png" alt="Logo HidrasiKu" />
+    <div>
+      <h1>Laporan Studi Praktikal Eksperimen — Pemrograman Bergerak</h1>
+      <div class="header-meta">
+        <strong>Kelompok:</strong> Kelompok 11 &nbsp;|&nbsp;
+        <strong>Topik:</strong> Membangun Aplikasi Pertama dengan Flutter<br />
+        <strong>Studi Kasus Aplikasi:</strong> <em>HidrasiKu</em> — Analisis Perbandingan <code>StatelessWidget</code> vs <code>StatefulWidget</code> serta <em>Hot Reload</em> vs <em>Hot Restart</em>
+      </div>
     </div>
   </div>
 
@@ -241,7 +253,7 @@
 
   <p><strong>Prosedur Pelaksanaan yang Dapat Diulang:</strong></p>
   <ol>
-    <li>Klon repositori <code>https://github.com/bangkadev/hidrasiku</code>, masuk ke direktori <code>hidrasiku_app</code>, jalankan <code>flutter create .</code> (tanpa <code>--overwrite</code>), <code>flutter pub get</code>, lalu verifikasi awal dengan <code>flutter test</code> dan jalankan aplikasi menggunakan <code>flutter run</code>.</li>
+    <li>Klon repositori <code>https://github.com/bangkadev/hidrasiku</code>, masuk ke direktori <code>hidrasiku_app</code>, jalankan <code>flutter pub get</code>, verifikasi otomatis dengan <code>flutter test</code> (memvalidasi alur eksperimen &amp; navigasi UX), lalu jalankan aplikasi menggunakan <code>flutter run -d chrome</code> atau perangkat Android via USB.</li>
     <li><strong>Eksperimen 1 (Kondisi A vs Kondisi B):</strong> Pada Tab <em>Kondisi A: Stateless</em>, tekan tombol <code>+250 ml</code> sebanyak 5 kali dari <code>0 ml</code>; catat nilai di Card UI, nilai variabel di RAM/konsol, dan total pemanggilan <code>build()</code>. Ulangi langkah identik (5 kali klik <code>+250 ml</code>) pada Tab <em>Kondisi B: Stateful</em> yang menggunakan <code>setState()</code>, lalu catat metrik pada Tab <em>Tabel &amp; Analisis</em>.</li>
     <li><strong>Eksperimen 2 (Hot Reload vs Hot Restart):</strong> Atur <em>state</em> Tab Stateful pada posisi <code>1000 ml</code> (50%). Ubah konstanta <code>kWarnaTemaUtama</code> pada <code>lib/hidrasiku_app.dart</code> dari <code>Colors.teal</code> menjadi <code>Colors.indigo</code>, lalu jalankan <strong>Hot Reload (<code>r</code>)</strong>. Selanjutnya ubah menjadi <code>Colors.deepOrange</code> dan jalankan <strong>Hot Restart (<code>R</code>)</strong>. Bandingkan warna UI, <em>timestamp</em> <code>main()</code>, dan nilai <em>state</em> air.</li>
   </ol>
@@ -325,8 +337,8 @@
     </tbody>
   </table>
 
-  <pre>[15:49:03.973] [KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
-[15:49:04.305] [KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 11025 µs (11.03 ms)</pre>
+  <pre>[18:02:32.881] [KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
+[18:02:33.333] [KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 24160 µs (Debug JIT)</pre>
 
   <h3>B. Tabel Perbandingan Eksperimen 2: Hot Reload vs Hot Restart (Kondisi Awal State = 1000 ml)</h3>
   <table>
@@ -370,11 +382,11 @@
   <div class="screenshot-grid">
     <div class="screenshot-card">
       <img src="../dokumentasi_eksperimen/ss1_kondisi_a_stateless.png" alt="Kondisi A StatelessWidget" />
-      <div class="screenshot-caption"><strong>Gambar 1 (Kondisi A — StatelessWidget):</strong> Setelah 5x klik (+250 ml), Card UI tetap <code>0 / 2000 ml</code> (<code>build(): 1x</code>), sedangkan Monitor Memori mencatat <code>1250 ml</code>.</div>
+      <div class="screenshot-caption"><strong>Gambar 1 (Kondisi A — StatelessWidget):</strong> Setelah 5x klik (+250 ml), gelas ukur UI tetap kosong <code>0 / 2000 ml</code> (<code>build(): 1x</code>), sedangkan garis putus-putus oranye &amp; panel RAM mencatat <code>1250 ml</code>.</div>
     </div>
     <div class="screenshot-card">
       <img src="../dokumentasi_eksperimen/ss2_kondisi_b_stateful.png" alt="Kondisi B StatefulWidget" />
-      <div class="screenshot-caption"><strong>Gambar 2 (Kondisi B — StatefulWidget):</strong> Setelah 5x klik (+250 ml), Card UI &amp; progress bar terbarui sinkron ke <code>1250 / 2000 ml (63%)</code> dengan <code>build(): 6x</code>.</div>
+      <div class="screenshot-caption"><strong>Gambar 2 (Kondisi B — StatefulWidget):</strong> Setelah 5x klik (+250 ml), gelas ukur &amp; 8 segmen gelas terisi sinkron ke <code>1250 / 2000 ml (63%)</code> dengan <code>build(): 6x</code>.</div>
     </div>
     <div class="screenshot-card">
       <img src="../dokumentasi_eksperimen/ss4_hot_reload_indigo.png" alt="Hot Reload Indigo" />
