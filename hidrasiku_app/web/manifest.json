@@ -1,11 +1,11 @@
 {
-    "name": "hidrasiku_app",
-    "short_name": "hidrasiku_app",
+    "name": "HidrasiKu — Catat Minum Hari Ini",
+    "short_name": "HidrasiKu",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Aplikasi sederhana untuk mencatat jumlah air yang diminum setiap hari.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

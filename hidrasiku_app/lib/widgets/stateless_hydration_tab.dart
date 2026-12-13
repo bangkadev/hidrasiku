@@ -18,11 +18,13 @@ class StatelessHydrationTab extends StatelessWidget {
   const StatelessHydrationTab({
     super.key,
     required this.memoryBox,
+    required this.onNavigate,
     this.displayedWaterMl = 0,
   });
 
   final int displayedWaterMl;
   final HydrationMemoryBox memoryBox;
+  final ValueChanged<int> onNavigate;
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +81,14 @@ class StatelessHydrationTab extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
+            const ExperimentGuideCard(
+              step: '1',
+              title: 'Mulai di sini: coba Kondisi A',
+              description:
+                  'Tekan +250 ml lima kali. Catatan RAM (memori) bertambah, '
+                  'tetapi angka besar di layar sengaja tetap 0 ml.',
+            ),
+            const SizedBox(height: 12),
             const Wrap(
               spacing: 8,
               runSpacing: 6,
@@ -86,13 +96,13 @@ class StatelessHydrationTab extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 StatusPill(
-                  label: 'KONDISI A • STATELESSWIDGET',
+                  label: 'A • StatelessWidget',
                   backgroundColor: Color(0xFFF1F5F9),
                   foregroundColor: AppTheme.inkSecondary,
                   icon: Icons.lock_outline,
                 ),
                 StatusPill(
-                  label: 'UI IMMUTABLE',
+                  label: 'ANGKA LAYAR TETAP',
                   backgroundColor: Color(0xFFFEF3C7),
                   foregroundColor: Color(0xFFB45309),
                 ),
@@ -100,8 +110,8 @@ class StatelessHydrationTab extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Properti widget bersifat final. Menekan tombol di bawah mengubah '
-              'data di RAM, tetapi tanpa setState() tampilan gelas ukur tetap statis.',
+              'Bandingkan dua nilai ini: “Data di Memori RAM” adalah catatan '
+              'angka, sedangkan “Tampilan Layar UI” adalah angka yang terlihat.',
               style: TextStyle(
                 fontSize: 12,
                 color: AppTheme.inkSecondary,
@@ -131,7 +141,7 @@ class StatelessHydrationTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       const Text(
-                        'VOLUME TAMPIL DI LAYAR UI',
+                        'ANGKA DI LAYAR',
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
@@ -155,7 +165,7 @@ class StatelessHydrationTab extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Capaian UI: ${progressPct.toStringAsFixed(0)}% ($filledCups/8 gelas)',
+                        'Target minum: ${progressPct.toStringAsFixed(0)}% ($filledCups/8 gelas)',
                         style: const TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
@@ -215,7 +225,7 @@ class StatelessHydrationTab extends StatelessWidget {
                     }
                   },
                   icon: const Icon(Icons.bolt_rounded, size: 17),
-                  label: const Text('Simulasi 5x'),
+                  label: const Text('Tambah 5 gelas'),
                 ),
                 OutlinedButton.icon(
                   key: const Key('stateless_reset'),
@@ -224,7 +234,7 @@ class StatelessHydrationTab extends StatelessWidget {
                     ExperimentMetrics.instance.resetStatelessMemory();
                   },
                   icon: const Icon(Icons.restart_alt, size: 17),
-                  label: const Text('Reset RAM'),
+                  label: const Text('Reset'),
                 ),
               ],
             ),
@@ -256,7 +266,7 @@ class StatelessHydrationTab extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'RAM tercatat ${m.statelessMemoryMl} ml, tapi layar tetap 0 ml karena StatelessWidget tidak punya setState().',
+                          'Catatan RAM: ${m.statelessMemoryMl} ml. Angka besar tetap 0 ml. Lihat Kondisi B untuk membandingkan.',
                           style: const TextStyle(
                             fontSize: 11.5,
                             color: Color(0xFF92400E),
@@ -268,7 +278,7 @@ class StatelessHydrationTab extends StatelessWidget {
                       TextButton(
                         key: const Key('go_to_stateful_btn'),
                         onPressed: () {
-                          DefaultTabController.of(context).animateTo(1);
+                          onNavigate(1);
                         },
                         style: TextButton.styleFrom(
                           foregroundColor: const Color(0xFFB45309),
@@ -278,7 +288,7 @@ class StatelessHydrationTab extends StatelessWidget {
                           ),
                         ),
                         child: const Text(
-                          'Coba Stateful →',
+                          'Lihat Kondisi B →',
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 12,

@@ -1,17 +1,21 @@
-# hidrasiku_app
+# HidrasiKu
 
-A new Flutter project.
+Aplikasi sederhana untuk mencatat jumlah air yang diminum setiap hari.
 
-## Getting Started
+## Cara menggunakan
 
-This project is a starting point for a Flutter application.
+1. Lihat jumlah minum dan progres menuju target di layar utama.
+2. Tekan **+250 ml — 1 gelas** atau **+500 ml — 1 botol** setelah minum.
+3. Gunakan **Reset catatan hari ini** jika ingin menghapus jumlah hari ini.
 
-A few resources to get you started if this is your first Flutter project:
+Jumlah minum tersimpan di perangkat dan otomatis dimulai dari nol pada hari
+berikutnya. Target 2.000 ml hanya contoh, bukan saran medis.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Menjalankan aplikasi
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+Jalankan pengujian dengan `flutter test`.

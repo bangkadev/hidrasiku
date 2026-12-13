@@ -89,7 +89,7 @@ class ExperimentSummaryTab extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: Text(
-                    'Eksperimen 1 — Matriks Perbandingan Widget',
+                    'Perbandingan Hasil',
                     style: TextStyle(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w800,
@@ -98,11 +98,19 @@ class ExperimentSummaryTab extends StatelessWidget {
                   ),
                 ),
                 StatusPill(
-                  label: 'LIVE METRICS',
+                  label: 'DATA LANGSUNG',
                   backgroundColor: Color(0xFFF1F5F9),
                   foregroundColor: AppTheme.inkSecondary,
                 ),
               ],
+            ),
+            const SizedBox(height: 10),
+            const ExperimentGuideCard(
+              step: '3',
+              title: 'Apa yang perlu dilihat?',
+              description:
+                  'Di Kondisi A, angka RAM berubah tetapi angka besar tetap. '
+                  'Di Kondisi B, keduanya berubah bersama.',
             ),
             const SizedBox(height: 12),
             Container(
@@ -202,7 +210,7 @@ class ExperimentSummaryTab extends StatelessWidget {
               children: <Widget>[
                 const Expanded(
                   child: Text(
-                    'Eksperimen 2 — Inspektor Hot Reload vs Restart',
+                    'Tambahan — Hot Reload & Restart',
                     style: TextStyle(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w800,
@@ -225,15 +233,15 @@ class ExperimentSummaryTab extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: TelemetryTile(
-                    label: 'Timestamp main()',
+                    label: 'Waktu mulai aplikasi',
                     value: m.formattedMainStartTime,
-                    caption: 'Berubah hanya saat Restart',
+                    caption: 'Waktu aplikasi mulai',
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: TelemetryTile(
-                    label: 'State Stateful Aktif',
+                    label: 'Air di halaman B',
                     value: '${m.statefulUiDisplayedMl} ml',
                     caption: 'Bertahan saat Hot Reload',
                     accentColor: primary,
@@ -253,7 +261,7 @@ class ExperimentSummaryTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    'PROSEDUR UJI LANGSUNG (lib/hidrasiku_app.dart)',
+                    'OPSIONAL: COBA DARI EDITOR KODE',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -263,11 +271,11 @@ class ExperimentSummaryTab extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    '1. Isi air pada Tab Stateful hingga 1000 ml (4x klik).\n'
-                    '2. Ubah kWarnaTemaUtama -> Colors.indigo lalu Hot Reload (r): '
-                    'warna berubah, Timestamp main() & State 1000 ml TETAP.\n'
-                    '3. Ubah kWarnaTemaUtama -> Colors.deepOrange lalu Hot Restart (R): '
-                    'Timestamp main() diperbarui & State kembali ke 0 ml.',
+                    '1. Di halaman B, tekan +250 ml empat kali.\n'
+                    '2. Di lib/hidrasiku_app.dart, ubah warna ke indigo lalu '
+                    'Hot Reload (r): warna berubah, data tetap.\n'
+                    '3. Ubah warna ke deepOrange lalu Hot Restart (R): aplikasi '
+                    'mulai ulang dan data kembali ke 0 ml.',
                     style: TextStyle(
                       fontSize: 11.8,
                       color: AppTheme.inkSecondary,
@@ -279,7 +287,7 @@ class ExperimentSummaryTab extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Judul Konfigurasi Aktif: $kJudulAplikasi',
+              'Nama aplikasi: $kJudulAplikasi',
               style: TextStyle(fontSize: 11, color: AppTheme.inkMuted),
             ),
           ],

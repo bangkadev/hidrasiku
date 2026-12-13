@@ -8,7 +8,12 @@ import 'telemetry_widgets.dart';
 const double _kWideScreenBreakpoint = 760.0;
 
 class StatefulHydrationTab extends StatefulWidget {
-  const StatefulHydrationTab({super.key});
+  const StatefulHydrationTab({
+    super.key,
+    required this.onNavigate,
+  });
+
+  final ValueChanged<int> onNavigate;
 
   @override
   State<StatefulHydrationTab> createState() => _StatefulHydrationTabState();
@@ -140,6 +145,14 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
+            const ExperimentGuideCard(
+              step: '2',
+              title: 'Ulangi di Kondisi B',
+              description:
+                  'Tekan +250 ml lima kali. Kali ini angka besar di layar '
+                  'ikut berubah bersama catatan RAM (memori).',
+            ),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 6,
@@ -147,14 +160,13 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
               crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 StatusPill(
-                  label: 'KONDISI B • STATEFULWIDGET',
+                  label: 'B • StatefulWidget',
                   backgroundColor: scheme.primaryContainer,
                   foregroundColor: scheme.onPrimaryContainer,
                   icon: Icons.sync,
                 ),
                 StatusPill(
-                  label:
-                      targetReached ? 'TARGET TERCAPAI' : 'REAKTIF (setState)',
+                  label: targetReached ? 'TARGET TERCAPAI' : 'UI IKUT BERUBAH',
                   backgroundColor: targetReached
                       ? const Color(0xFFDCFCE7)
                       : const Color(0xFFE0F2FE),
@@ -166,8 +178,8 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
             ),
             const SizedBox(height: 8),
             const Text(
-              'Objek State bertahan di memori. Pemanggilan setState() menandai '
-              'StatefulElement sebagai dirty dan menjadwalkan build() ulang pada frame berikutnya.',
+              'Di halaman ini, angka di memori dan angka yang terlihat '
+              'diperbarui bersama setiap kali tombol ditekan.',
               style: TextStyle(
                 fontSize: 12,
                 color: AppTheme.inkSecondary,
@@ -189,7 +201,7 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       const Text(
-                        'VOLUME AKTIF (STATE & UI)',
+                        'JUMLAH DI MEMORI & LAYAR',
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
@@ -213,7 +225,7 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Capaian UI: ${progressPct.toStringAsFixed(0)}% ($filledCups/8 gelas @250ml)',
+                        'Target minum: ${progressPct.toStringAsFixed(0)}% ($filledCups/8 gelas @250ml)',
                         style: const TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
@@ -295,7 +307,8 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Data uji $_currentMl ml siap dibandingkan atau dipakai untuk uji Hot Reload vs Hot Restart.',
+                        'Bagus, kamu sudah mencoba kedua cara. Sekarang lihat '
+                        'perbedaannya di halaman Hasil.',
                         style: const TextStyle(
                           fontSize: 11.5,
                           color: AppTheme.inkPrimary,
@@ -307,7 +320,7 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                     TextButton(
                       key: const Key('go_to_summary_btn'),
                       onPressed: () {
-                        DefaultTabController.of(context).animateTo(2);
+                        widget.onNavigate(2);
                       },
                       style: TextButton.styleFrom(
                         foregroundColor: scheme.primary,
@@ -317,7 +330,7 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                         ),
                       ),
                       child: const Text(
-                        'Lihat Tabel →',
+                        'Lihat hasil →',
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 12,

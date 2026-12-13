@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Sistem tema terpusat bergaya instrumen laboratorium modern:
-/// latar kertas bersih (#F8FAFC), panel putih murni dengan garis tepi 1px halus,
-/// kontras teks tajam (#0F172A), dan aksen dinamis yang bereaksi jelas saat
-/// diuji dengan Hot Reload maupun Hot Restart.
+/// Tema sederhana dengan latar terang, panel bersih, dan kontras teks yang jelas.
 class AppTheme {
   const AppTheme._();
 

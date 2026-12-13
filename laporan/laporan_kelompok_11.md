@@ -8,16 +8,12 @@
 
 ## 1. Identitas Kelompok & Pembagian Peran Anggota
 
-> **Catatan Sebelum Submit:** Ganti nama, NIM, dan tautan video di bawah ini sesuai data anggota Kelompok 11.
+> **Catatan Sebelum Submit:** Identitas anggota sudah diisi. Tempelkan tautan video setelah video diunggah.
 
 | No | Nama Lengkap | NIM | Peran dalam Eksperimen & Video |
 | :-: | :--- | :--- | :--- |
-| 1 | `[Nama Anggota 1]` | `[NIM 1]` | **Koordinator & Perancang Hipotesis:** Merumuskan hipotesis, menjelaskan arsitektur dasar Flutter, dan membuka/menutup presentasi video. |
-| 2 | `[Nama Anggota 2]` | `[NIM 2]` | **Pengembang Lingkungan & Kode:** Menyiapkan lingkungan Flutter SDK, membangun struktur proyek **HidrasiKu**, dan mendemokan struktur kode. |
-| 3 | `[Nama Anggota 3]` | `[NIM 3]` | **Pelaksana Eksperimen 1:** Menguji perbandingan Skenario A (`StatelessWidget`) vs Skenario B (`StatefulWidget`) serta mencatat log konsol. |
-| 4 | `[Nama Anggota 4]` | `[NIM 4]` | **Pelaksana Eksperimen 2 & Analis:** Menguji *Hot Reload* vs *Hot Restart*, menganalisis keterkaitan hasil dengan konsep Sesi 1–5, dan menyusun laporan. |
-
-*(Sesuaikan jumlah baris tabel di atas jika anggota kelompok berjumlah 3 atau 5 orang).*
+| 1 | DICKY APRIL ZAHDI | 240401070505 | **Koordinator & Pelaksana Eksperimen 1:** Merumuskan hipotesis, membuka video, dan mendemokan perbandingan `StatelessWidget` dengan `StatefulWidget`. |
+| 2 | WISNU IFANDU PRAMANA | 250401020078 | **Pengembang & Analis:** Menyiapkan lingkungan dan aplikasi, mendemokan *Hot Reload* vs *Hot Restart*, menganalisis hasil, dan menutup video. |
 
 * **Tautan Video Eksperimen (YouTube Unlisted / Google Drive):** `[TEMPEL LINK YOUTUBE UNLISTED / GOOGLE DRIVE DI SINI]`
 * **Tautan Repositori Kode Sumber:** https://github.com/bangkadev/hidrasiku
@@ -46,9 +42,9 @@
 
 ### B. Langkah Eksperimen yang Dapat Diulang
 1. Mengunduh repositori `https://github.com/bangkadev/hidrasiku`, masuk ke folder `hidrasiku_app`, lalu menjalankan `flutter pub get`, `flutter test` (verifikasi otomatis), dan `flutter run -d chrome` atau ke perangkat Android.
-2. **Eksperimen 1 — Kondisi A (`StatelessWidget`):** Membuka Tab *Kondisi A: Stateless*, menekan tombol `+250 ml` sebanyak 5 kali dari posisi `0 ml`, lalu mencatat angka pada Card UI, angka pada Monitor Memori/*Debug Console*, dan jumlah panggilan `build()`.
-3. **Eksperimen 1 — Kondisi B (`StatefulWidget`):** Membuka Tab *Kondisi B: Stateful*, menekan tombol `+250 ml` sebanyak 5 kali melalui mekanisme `setState()`, lalu mencatat angka pada Card UI, jumlah panggilan `build()`, serta waktu *rebuild* dalam mikrodetik (`µs`).
-4. **Eksperimen 2 — *Hot Reload* vs *Hot Restart*:** Mengisi *state* pada Tab Stateful hingga `1000 ml` (4 klik). Pertama, mengubah `kWarnaTemaUtama` di `lib/hidrasiku_app.dart` dari `Colors.teal` ke `Colors.indigo` dan menjalankan **Hot Reload (`r`)**. Kedua, mengubah warna ke `Colors.deepOrange` dan menjalankan **Hot Restart (`R`)**. Mencatat status warna UI, *timestamp* `main()`, dan nilai *state* air.
+2. **Eksperimen 1 — Kondisi A (`StatelessWidget`):** Memilih menu bawah *A. RAM saja*, menekan tombol `+250 ml` sebanyak 5 kali dari posisi `0 ml`, lalu mencatat angka pada Card UI, angka pada Monitor Memori/*Debug Console*, dan jumlah panggilan `build()`.
+3. **Eksperimen 1 — Kondisi B (`StatefulWidget`):** Memilih menu bawah *B. RAM + UI*, menekan tombol `+250 ml` sebanyak 5 kali melalui mekanisme `setState()`, lalu mencatat angka pada Card UI, jumlah panggilan `build()`, serta waktu *rebuild* dalam mikrodetik (`µs`).
+4. **Eksperimen 2 — *Hot Reload* vs *Hot Restart*:** Mengisi *state* pada halaman B hingga `1000 ml` (4 klik). Pertama, mengubah `kWarnaTemaUtama` di `lib/hidrasiku_app.dart` dari `Colors.teal` ke `Colors.indigo` dan menjalankan **Hot Reload (`r`)**. Kedua, mengubah warna ke `Colors.deepOrange` dan menjalankan **Hot Restart (`R`)**. Mencatat status warna UI, waktu mulai aplikasi, dan nilai *state* air.
 
 ---
 
@@ -86,7 +82,7 @@
 * **Gambar 2 (`../dokumentasi_eksperimen/ss2_kondisi_b_stateful.png`):** Kondisi B (`StatefulWidget`) setelah 5x klik `+250 ml` (UI `1250 / 2000 ml`, `build(): 6x`).
 * **Gambar 3 (`../dokumentasi_eksperimen/ss4_hot_reload_indigo.png`):** Eksperimen 2A (*Hot Reload* tema Indigo, state `1000 / 2000 ml` bertahan).
 * **Gambar 4 (`../dokumentasi_eksperimen/ss5_hot_restart_orange.png`):** Eksperimen 2B (*Hot Restart* tema Deep Orange, state kembali ke `0 / 2000 ml`).
-* **Gambar Tambahan (`../dokumentasi_eksperimen/ss3_tabel_perbandingan.png`):** Tab 3 Tabel Perbandingan Otomatis di dalam aplikasi.
+* **Gambar Tambahan (`../dokumentasi_eksperimen/ss3_tabel_perbandingan.png`):** Halaman Hasil dengan tabel perbandingan otomatis di dalam aplikasi.
 
 ---
 

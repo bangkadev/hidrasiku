@@ -1,7 +1,5 @@
 name: hidrasiku_app
-description: >-
-  Aplikasi Eksperimen Praktikal Kelompok 11 - Pemrograman Bergerak.
-  Topik: Membangun Aplikasi Pertama dengan Flutter (HidrasiKu - Pencatat Minum Air Harian).
+description: Aplikasi sederhana untuk mencatat minum air harian.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -11,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
