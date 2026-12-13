@@ -137,9 +137,11 @@ class StatelessHydrationTab extends StatelessWidget {
                         children: <Widget>[
                           Icon(Icons.science_outlined, size: 20),
                           SizedBox(width: 8),
-                          Text(
-                            'Monitor Memori & Konsol (Bukti Eksperimen)',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                          Expanded(
+                            child: Text(
+                              'Monitor Memori & Konsol (Bukti Eksperimen)',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ],
                       ),

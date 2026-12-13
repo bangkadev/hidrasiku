@@ -185,9 +185,11 @@ class _StatefulHydrationTabState extends State<StatefulHydrationTab>
                         children: <Widget>[
                           Icon(Icons.speed, size: 20),
                           SizedBox(width: 8),
-                          Text(
-                            'Metrik Eksekusi StatefulWidget (Bukti Eksperimen)',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                          Expanded(
+                            child: Text(
+                              'Metrik Eksekusi StatefulWidget (Bukti Eksperimen)',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ],
                       ),

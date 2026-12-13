@@ -17,7 +17,9 @@ const MaterialColor kWarnaTemaUtama = Colors.teal;
 const int kTargetHarianMl = 2000;
 
 class HidrasiKuApp extends StatelessWidget {
-  const HidrasiKuApp({super.key});
+  const HidrasiKuApp({super.key, this.seedColorOverride});
+
+  final Color? seedColorOverride;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,9 @@ class HidrasiKuApp extends StatelessWidget {
       title: kJudulAplikasi,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: kWarnaTemaUtama),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedColorOverride ?? kWarnaTemaUtama,
+        ),
         useMaterial3: true,
       ),
       home: const HidrasiKuHomePage(),

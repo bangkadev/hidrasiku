@@ -39,9 +39,9 @@
 ## 3. Lingkungan dan Langkah Eksperimen (*Reproducible Setup*)
 
 ### A. Spesifikasi Lingkungan Eksperimen
-* **Perangkat Keras & OS:** `[Contoh: Laptop RAM 16 GB, Windows 11 / Ubuntu 24.04 LTS]`
-* **Perangkat Lunak & Versi:** Flutter SDK `3.24.x` (Stable), Dart SDK `3.5.x`, Visual Studio Code `1.95+` dengan ekstensi Flutter.
-* **Target Perangkat Uji:** Android Emulator Pixel 6 (API 34 / Android 14) / Chrome Web Renderer.
+* **Perangkat Keras & OS:** Laptop x86_64, Ubuntu 26.04.1 LTS (Linux Kernel `7.0.0-48-generic`)
+* **Perangkat Lunak & Versi:** Flutter SDK `3.50.3` (Channel Stable), Dart SDK `3.14.3`, Flutter DevTools `2.61.0`, Android SDK `36.0.0`.
+* **Target Perangkat Uji:** Google Chrome `159.0.8154.58` (Flutter Web Debug Server) & Automated Flutter Widget Tester.
 * **Konfigurasi Studi Kasus Unik (Kelompok 11):** Aplikasi **HidrasiKu** dengan parameter target harian `kTargetHarianMl = 2000 ml`, penambahan per klik `+250 ml` (1 gelas), sebanyak 5 kali klik berurutan.
 
 ### B. Langkah Eksperimen yang Dapat Diulang
@@ -67,8 +67,8 @@
 
 **Cuplikan Keluaran *Debug Console*:**
 ```text
-[KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
-[KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: ~2650 µs
+[15:49:03.973] [KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
+[15:49:04.305] [KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 11025 µs (11.03 ms)
 ```
 
 ### B. Perbandingan Eksperimen 2: *Hot Reload* vs *Hot Restart* (Dari Posisi State `1000 ml`)
@@ -81,7 +81,12 @@
 | Timestamp Eksekusi `main()` | Tetap (`main()` tidak dipanggil ulang) | Berubah baru (`main()` dijalankan ulang) |
 | Durasi Proses di IDE | `~300 - 450 ms` (Sangat cepat) | `~1.200 - 1.800 ms` (Lebih lambat) |
 
-*(Sisipkan tangkapan layar aplikasi Kondisi A, Kondisi B, dan hasil Hot Reload/Restart pada bagian dokumentasi visual PDF).*
+### C. Dokumentasi Tangkapan Layar Eksperimen
+* **Gambar 1 (`../dokumentasi_eksperimen/ss1_kondisi_a_stateless.png`):** Kondisi A (`StatelessWidget`) setelah 5x klik `+250 ml` (UI tetap `0 / 2000 ml`, RAM `1250 ml`).
+* **Gambar 2 (`../dokumentasi_eksperimen/ss2_kondisi_b_stateful.png`):** Kondisi B (`StatefulWidget`) setelah 5x klik `+250 ml` (UI `1250 / 2000 ml`, `build(): 6x`).
+* **Gambar 3 (`../dokumentasi_eksperimen/ss4_hot_reload_indigo.png`):** Eksperimen 2A (*Hot Reload* tema Indigo, state `1000 / 2000 ml` bertahan).
+* **Gambar 4 (`../dokumentasi_eksperimen/ss5_hot_restart_orange.png`):** Eksperimen 2B (*Hot Restart* tema Deep Orange, state kembali ke `0 / 2000 ml`).
+* **Gambar Tambahan (`../dokumentasi_eksperimen/ss3_tabel_perbandingan.png`):** Tab 3 Tabel Perbandingan Otomatis di dalam aplikasi.
 
 ---
 

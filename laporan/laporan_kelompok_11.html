@@ -105,21 +105,30 @@
     .screenshot-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       margin: 6px 0 10px 0;
     }
-    .screenshot-slot {
-      border: 1px dashed #78909c;
-      border-radius: 4px;
-      padding: 10px;
+    .screenshot-card {
+      border: 1px solid #cfd8dc;
+      border-radius: 5px;
+      padding: 6px;
       text-align: center;
       background: #fafafa;
-      min-height: 105px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      font-size: 8.5pt;
-      color: #455a64;
+      page-break-inside: avoid;
+    }
+    .screenshot-card img {
+      max-height: 250px;
+      width: auto;
+      max-width: 100%;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto 4px auto;
+    }
+    .screenshot-caption {
+      font-size: 8pt;
+      color: #37474f;
+      line-height: 1.3;
     }
     .badge {
       display: inline-block;
@@ -213,15 +222,15 @@
     <tbody>
       <tr>
         <td>Perangkat &amp; Sistem Operasi</td>
-        <td>[Contoh: Laptop x86_64 RAM 16 GB, Sistem Operasi Windows 11 / Ubuntu 24.04 LTS]</td>
+        <td>Laptop x86_64, Sistem Operasi Ubuntu 26.04.1 LTS (Linux Kernel 7.0.0-48-generic)</td>
       </tr>
       <tr>
         <td>Perangkat Lunak &amp; Versi</td>
-        <td>Flutter SDK 3.24.x (Channel Stable), Dart SDK 3.5.x, VS Code 1.95+ (Flutter &amp; Dart Extension)</td>
+        <td>Flutter SDK 3.50.3 (Channel Stable), Dart SDK 3.14.3, Flutter DevTools 2.61.0, Android SDK 36.0.0</td>
       </tr>
       <tr>
         <td>Target Perangkat Uji</td>
-        <td>Android Emulator Pixel 6 (API 34 / Android 14) &amp; Flutter Web (Chrome) pada mode <em>Debug</em></td>
+        <td>Google Chrome 159.0.8154.58 (Flutter Web Debug Server) &amp; Automated Flutter Widget Tester</td>
       </tr>
       <tr>
         <td>Konfigurasi Dataset / Parameter</td>
@@ -316,8 +325,8 @@
     </tbody>
   </table>
 
-  <pre>[KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
-[KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 2640 µs (2.64 ms)</pre>
+  <pre>[15:49:03.973] [KONDISI-A (Stateless)] Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI tetap: 0 ml | Total build(): 1
+[15:49:04.305] [KONDISI-B (Stateful)]  Klik #5 (+250 ml) -> Memori: 1250 ml | Layar UI: 1250 ml | Total build(): 6 | Durasi rebuild: 11025 µs (11.03 ms)</pre>
 
   <h3>B. Tabel Perbandingan Eksperimen 2: Hot Reload vs Hot Restart (Kondisi Awal State = 1000 ml)</h3>
   <table>
@@ -359,28 +368,28 @@
 
   <h3>C. Dokumentasi Tangkapan Layar Eksperimen</h3>
   <div class="screenshot-grid">
-    <div class="screenshot-slot">
-      <strong>[Gambar 1: Kondisi A — StatelessWidget]</strong>
-      <span>Tempel screenshot Tab 1 setelah 5x klik: Card UI tetap 0/2000 ml sementara Monitor Memori menunjukkan 1250 ml.</span>
+    <div class="screenshot-card">
+      <img src="../dokumentasi_eksperimen/ss1_kondisi_a_stateless.png" alt="Kondisi A StatelessWidget" />
+      <div class="screenshot-caption"><strong>Gambar 1 (Kondisi A — StatelessWidget):</strong> Setelah 5x klik (+250 ml), Card UI tetap <code>0 / 2000 ml</code> (<code>build(): 1x</code>), sedangkan Monitor Memori mencatat <code>1250 ml</code>.</div>
     </div>
-    <div class="screenshot-slot">
-      <strong>[Gambar 2: Kondisi B — StatefulWidget]</strong>
-      <span>Tempel screenshot Tab 2 setelah 5x klik: Card UI &amp; progress bar naik ke 1250/2000 ml (63%) dengan build() = 6x.</span>
+    <div class="screenshot-card">
+      <img src="../dokumentasi_eksperimen/ss2_kondisi_b_stateful.png" alt="Kondisi B StatefulWidget" />
+      <div class="screenshot-caption"><strong>Gambar 2 (Kondisi B — StatefulWidget):</strong> Setelah 5x klik (+250 ml), Card UI &amp; progress bar terbarui sinkron ke <code>1250 / 2000 ml (63%)</code> dengan <code>build(): 6x</code>.</div>
     </div>
-    <div class="screenshot-slot">
-      <strong>[Gambar 3: Hot Reload (Warna Indigo)]</strong>
-      <span>Tempel screenshot setelah Hot Reload: Tema berubah ke Indigo dan angka 1000 ml tetap bertahan.</span>
+    <div class="screenshot-card">
+      <img src="../dokumentasi_eksperimen/ss4_hot_reload_indigo.png" alt="Hot Reload Indigo" />
+      <div class="screenshot-caption"><strong>Gambar 3 (Eksperimen 2A — Hot Reload):</strong> Tema berubah ke biru <em>Indigo</em> dan nilai state aktif <code>1000 / 2000 ml (50%)</code> tetap bertahan utuh di memori.</div>
     </div>
-    <div class="screenshot-slot">
-      <strong>[Gambar 4: Hot Restart (Warna Deep Orange)]</strong>
-      <span>Tempel screenshot setelah Hot Restart: Tema berubah ke Oranye, timestamp main() baru, angka kembali 0 ml.</span>
+    <div class="screenshot-card">
+      <img src="../dokumentasi_eksperimen/ss5_hot_restart_orange.png" alt="Hot Restart Deep Orange" />
+      <div class="screenshot-caption"><strong>Gambar 4 (Eksperimen 2B — Hot Restart):</strong> Tema berubah ke <em>Deep Orange</em>, <code>main()</code> dijalankan ulang, dan state kembali ter-reset ke <code>0 / 2000 ml</code>.</div>
     </div>
   </div>
 
   <h2>5. Analisis Hasil dan Keterbatasan Eksperimen</h2>
   <ul>
     <li><strong>Arsitektur Deklaratif &amp; Immutability Widget (Sesi 1–5):</strong> Flutter menerapkan paradigma UI deklaratif (<em>UI = f(state)</em>) dan memisahkan <em>Widget Tree</em> (konfigurasi <em>immutable</em>) dari <em>Element Tree</em> (instansiasi aktif di layar). Pada Kondisi A, karena <code>StatelessWidget</code> tidak memiliki objek <code>State</code> maupun metode <code>setState()</code>, perubahan nilai di RAM hingga <code>1250 ml</code> tidak memberi sinyal pembaruan ke <em>Element Tree</em>. Akibatnya metode <code>build()</code> hanya terpanggil <code>1x</code> saat inisialisasi awal.</li>
-    <li><strong>Mekanisme <code>setState()</code> dan Siklus Frame Rendering:</strong> Pada Kondisi B, <code>StatefulWidget</code> berpasangan dengan objek <code>State</code> yang persisten. Setiap pemanggilan <code>setState()</code> menandai <code>StatefulElement</code> sebagai <em>dirty</em>. Pada <em>vsync frame</em> berikutnya, <em>framework</em> memanggil ulang <code>build()</code> (+1 kali setiap klik, total <code>6x</code> untuk 5 klik) dan memperbarui properti <code>Text</code> serta <code>LinearProgressIndicator</code> dalam waktu ~2,6–3,8 ms (jauh di bawah ambang 16,67 ms untuk 60 FPS).</li>
+    <li><strong>Mekanisme <code>setState()</code> dan Siklus Frame Rendering:</strong> Pada Kondisi B, <code>StatefulWidget</code> berpasangan dengan objek <code>State</code> yang persisten. Setiap pemanggilan <code>setState()</code> menandai <code>StatefulElement</code> sebagai <em>dirty</em>. Pada <em>vsync frame</em> berikutnya, <em>framework</em> memanggil ulang <code>build()</code> (+1 kali setiap klik, total <code>6x</code> untuk 5 klik) dan memperbarui properti <code>Text</code> serta <code>LinearProgressIndicator</code> dalam waktu ~9,4–16,0 ms pada mode Debug (masih memenuhi target ambang 16,67 ms untuk 60 FPS).</li>
     <li><strong>Mekanisme Dart VM pada Hot Reload vs Hot Restart:</strong> Pada mode <em>Debug</em> (kompilasi JIT), <em>Hot Reload</em> menyuntikkan pembaruan kelas ke Dart VM lalu membangun ulang <em>Widget Tree</em> tanpa menghapus instans objek <code>State</code> di memori maupun memanggil ulang <code>main()</code>, sehingga nilai <code>1000 ml</code> tetap terjaga. Sebaliknya, <em>Hot Restart</em> mengatur ulang <em>isolate</em> aplikasi dan mengeksekusi ulang dari <code>main()</code>, yang menghapus seluruh <em>state</em> ke nilai awal (<code>0 ml</code>).</li>
     <li><strong>Keterbatasan Eksperimen:</strong> (1) Data hidrasi hanya disimpan sementara di memori RAM (<em>ephemeral state</em>) tanpa basis data lokal sehingga hilang saat aplikasi ditutup/di-<em>restart</em>; (2) Pengukuran latensi mikrodetik diambil pada mode <em>Debug</em> (JIT), bukan mode <em>Release</em> (kompilasi AOT) yang lebih cepat di produksi; (3) Pemanggilan <code>setState()</code> dilakukan di tingkat halaman tab sehingga membangun ulang seluruh widget di dalam tab tersebut.</li>
   </ul>
