@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'models/experiment_metrics.dart';
+import 'ui/theme/app_theme.dart';
 import 'widgets/experiment_summary_tab.dart';
 import 'widgets/stateful_hydration_tab.dart';
 import 'widgets/stateless_hydration_tab.dart';
 
 // ============================================================================
 // KONFIGURASI EKSPERIMEN 2 (HOT RELOAD VS HOT RESTART)
-// Saat live demo Eksperimen 2:
-// 1. Tambahkan air di Tab "Kondisi B (Stateful)" hingga 1000 ml.
-// 2. Ubah kWarnaTemaUtama (misal dari Colors.teal menjadi Colors.indigo)
-//    atau ubah kJudulAplikasi di bawah ini.
-// 3. Lakukan Hot Reload -> warna berubah, angka 1000 ml TETAP bertahan.
-// 4. Lakukan Hot Restart -> warna berubah, angka kembali RESET ke 0 ml.
+// 1. Isi air di Tab "Kondisi B: Stateful" hingga 1000 ml.
+// 2. Ubah kWarnaTemaUtama ke Colors.indigo -> tekan Hot Reload (r) -> state
+//    1000 ml TETAP bertahan dan aksen instrumen berubah ke Indigo.
+// 3. Ubah kWarnaTemaUtama ke Colors.deepOrange -> tekan Hot Restart (R) ->
+//    main() dijalankan ulang dan state kembali ke 0 ml.
 // ============================================================================
-const String kJudulAplikasi = 'HidrasiKu - Eksperimen Kelompok 11';
+const String kJudulAplikasi = 'HidrasiKu';
 const MaterialColor kWarnaTemaUtama = Colors.teal;
 const int kTargetHarianMl = 2000;
 
@@ -23,15 +24,11 @@ class HidrasiKuApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color activeSeed = seedColorOverride ?? kWarnaTemaUtama;
     return MaterialApp(
-      title: kJudulAplikasi,
+      title: '$kJudulAplikasi — Kelompok 11',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: seedColorOverride ?? kWarnaTemaUtama,
-        ),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light(activeSeed),
       home: const HidrasiKuHomePage(),
     );
   }
@@ -42,42 +39,134 @@ class HidrasiKuHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final ColorScheme scheme = Theme.of(context).colorScheme;
 
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: colorScheme.primaryContainer,
-          foregroundColor: colorScheme.onPrimaryContainer,
-          title: const Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                kJudulAplikasi,
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(96),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: AppTheme.surfaceWhite,
+              border: Border(
+                bottom: BorderSide(color: AppTheme.hairlineBorder, width: 1),
               ),
-              Text(
-                'Studi Eksperimen: StatelessWidget vs StatefulWidget & Hot Reload',
-                style: TextStyle(fontSize: 11),
+            ),
+            child: SafeArea(
+              bottom: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1060),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: scheme.primary,
+                                borderRadius: BorderRadius.circular(9),
+                              ),
+                              alignment: Alignment.center,
+                              child: const Icon(
+                                Icons.science_outlined,
+                                size: 18,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(width: 11),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    kJudulAplikasi,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 16.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppTheme.inkPrimary,
+                                      letterSpacing: -0.3,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Kelompok 11 • Eksperimen Stateless vs Stateful & Hot Reload',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      color: AppTheme.inkMuted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            AnimatedBuilder(
+                              animation: ExperimentMetrics.instance,
+                              builder: (BuildContext context, Widget? child) {
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.canvasBg,
+                                    borderRadius: BorderRadius.circular(7),
+                                    border: Border.all(
+                                      color: AppTheme.hairlineBorder,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'main() ${ExperimentMetrics.instance.formattedMainStartTime}',
+                                    style: const TextStyle(
+                                      fontFamily: 'monospace',
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppTheme.inkSecondary,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                        const Spacer(),
+                        TabBar(
+                          isScrollable: false,
+                          dividerColor: Colors.transparent,
+                          indicatorSize: TabBarIndicatorSize.tab,
+                          indicatorWeight: 2.5,
+                          indicatorColor: scheme.primary,
+                          labelColor: scheme.primary,
+                          unselectedLabelColor: AppTheme.inkMuted,
+                          labelPadding:
+                              const EdgeInsets.symmetric(horizontal: 4),
+                          labelStyle: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          unselectedLabelStyle: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          tabs: const <Widget>[
+                            Tab(height: 40, text: 'Kondisi A: Stateless'),
+                            Tab(height: 40, text: 'Kondisi B: Stateful'),
+                            Tab(height: 40, text: 'Tabel & Analisis'),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-            ],
-          ),
-          bottom: const TabBar(
-            tabs: <Widget>[
-              Tab(
-                icon: Icon(Icons.lock_outline),
-                text: 'Kondisi A: Stateless',
-              ),
-              Tab(
-                icon: Icon(Icons.refresh),
-                text: 'Kondisi B: Stateful',
-              ),
-              Tab(
-                icon: Icon(Icons.analytics_outlined),
-                text: 'Tabel & Analisis',
-              ),
-            ],
+            ),
           ),
         ),
         body: TabBarView(

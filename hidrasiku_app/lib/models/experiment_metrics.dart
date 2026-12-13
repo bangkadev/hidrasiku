@@ -36,7 +36,8 @@ class ExperimentMetrics extends ChangeNotifier {
     statefulBuildCount = 0;
     lastRebuildMicros = 0;
     logs.clear();
-    addLog('MAIN', 'Fungsi main() dijalankan pada ${_formatTime(mainStartTime)}');
+    addLog(
+        'MAIN', 'Fungsi main() dijalankan pada ${_formatTime(mainStartTime)}');
   }
 
   void recordStatelessBuild(int displayedMl) {

@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import '../hidrasiku_app.dart';
 import '../models/experiment_metrics.dart';
+import '../ui/theme/app_theme.dart';
+import 'hydration_vessel_gauge.dart';
+import 'telemetry_widgets.dart';
 
-/// Wadah objek di memori untuk membuktikan bahwa pada StatelessWidget,
-/// nilai data di RAM sebenarnya berubah saat tombol ditekan, namun
-/// karena tidak ada mekanisme State/setState(), UI tidak pernah di-rebuild.
+/// Breakpoint adaptif sesuai panduan flutter-build-responsive-layout.
+const double _kWideScreenBreakpoint = 760.0;
+
+/// Objek memori RAM untuk membuktikan bahwa pada StatelessWidget,
+/// mutasi data tetap terjadi di memori namun UI tidak pernah di-rebuild.
 class HydrationMemoryBox {
   int waterInMemoryMl = 0;
 }
@@ -16,172 +21,270 @@ class StatelessHydrationTab extends StatelessWidget {
     this.displayedWaterMl = 0,
   });
 
-  /// Properti pada StatelessWidget bersifat immutable (final).
   final int displayedWaterMl;
   final HydrationMemoryBox memoryBox;
 
   @override
   Widget build(BuildContext context) {
     ExperimentMetrics.instance.recordStatelessBuild(displayedWaterMl);
-    final double progress =
-        (displayedWaterMl / kTargetHarianMl).clamp(0.0, 1.0);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          _buildBannerInfo(context),
-          const SizedBox(height: 16),
-          Card(
-            elevation: 2,
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: <Widget>[
-                  const Icon(
-                    Icons.water_drop_outlined,
-                    size: 48,
-                    color: Colors.grey,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Tampilan UI StatelessWidget',
-                    style: TextStyle(fontSize: 14, color: Colors.black54),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '$displayedWaterMl / $kTargetHarianMl ml',
-                    key: const Key('stateless_displayed_ml'),
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final bool isWide = constraints.maxWidth > _kWideScreenBreakpoint;
+
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: isWide ? 1060 : 540),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: isWide
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(
+                          flex: 6,
+                          child: _buildInstrumentCard(context),
                         ),
-                  ),
-                  const SizedBox(height: 12),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 12,
+                        const SizedBox(width: 16),
+                        Expanded(
+                          flex: 5,
+                          child: _buildDiagnosticsColumn(),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        _buildInstrumentCard(context),
+                        const SizedBox(height: 14),
+                        _buildDiagnosticsColumn(),
+                      ],
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Capaian di Layar: ${(progress * 100).toStringAsFixed(0)}%',
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Jumlah pemanggilan build() widget ini: '
-                    '${ExperimentMetrics.instance.statelessBuildCount}x',
-                    key: const Key('stateless_build_count'),
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
-                  ),
-                ],
-              ),
             ),
           ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            alignment: WrapAlignment.center,
-            children: <Widget>[
-              ElevatedButton.icon(
-                key: const Key('stateless_add_250'),
-                onPressed: () {
-                  // Mengubah data di memori TANPA setState() (karena StatelessWidget
-                  // memang tidak memiliki objek State maupun metode setState).
-                  memoryBox.waterInMemoryMl += 250;
-                  ExperimentMetrics.instance.recordStatelessTap(250);
-                },
-                icon: const Icon(Icons.local_drink_outlined),
-                label: const Text('+250 ml (Gelas)'),
+        );
+      },
+    );
+  }
+
+  Widget _buildInstrumentCard(BuildContext context) {
+    final int filledCups = (displayedWaterMl / 250).floor();
+    final double progressPct =
+        ((displayedWaterMl / kTargetHarianMl) * 100).clamp(0, 100);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            const Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                StatusPill(
+                  label: 'KONDISI A • STATELESSWIDGET',
+                  backgroundColor: Color(0xFFF1F5F9),
+                  foregroundColor: AppTheme.inkSecondary,
+                  icon: Icons.lock_outline,
+                ),
+                StatusPill(
+                  label: 'UI IMMUTABLE',
+                  backgroundColor: Color(0xFFFEF3C7),
+                  foregroundColor: Color(0xFFB45309),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Properti widget bersifat final. Menekan tombol di bawah mengubah '
+              'data di RAM, tetapi tanpa setState() tampilan gelas ukur tetap statis.',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppTheme.inkSecondary,
+                height: 1.35,
               ),
-              ElevatedButton.icon(
-                key: const Key('stateless_add_500'),
-                onPressed: () {
-                  memoryBox.waterInMemoryMl += 500;
-                  ExperimentMetrics.instance.recordStatelessTap(500);
-                },
-                icon: const Icon(Icons.sports_bar_outlined),
-                label: const Text('+500 ml (Botol)'),
-              ),
-              OutlinedButton.icon(
-                key: const Key('stateless_reset'),
-                onPressed: () {
-                  memoryBox.waterInMemoryMl = 0;
-                  ExperimentMetrics.instance.resetStatelessMemory();
-                },
-                icon: const Icon(Icons.restart_alt),
-                label: const Text('Reset Memori'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          // Panel pengamat memori terpisah menggunakan ListenableBuilder agar
-          // penguji dapat membuktikan di layar & konsol bahwa variabel di RAM
-          // berubah, sedangkan Card StatelessWidget di atas TIDAK ter-rebuild.
-          AnimatedBuilder(
-            animation: ExperimentMetrics.instance,
-            builder: (BuildContext context, Widget? child) {
-              final ExperimentMetrics m = ExperimentMetrics.instance;
-              return Card(
-                color: Colors.amber.shade50,
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                AnimatedBuilder(
+                  animation: ExperimentMetrics.instance,
+                  builder: (BuildContext context, Widget? child) {
+                    return HydrationVesselGauge(
+                      displayedMl: displayedWaterMl,
+                      targetMl: kTargetHarianMl,
+                      accentColor: const Color(0xFF64748B),
+                      ghostMemoryMl:
+                          ExperimentMetrics.instance.statelessMemoryMl,
+                      animate: false,
+                    );
+                  },
+                ),
+                const SizedBox(width: 16),
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Row(
-                        children: <Widget>[
-                          Icon(Icons.science_outlined, size: 20),
-                          SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              'Monitor Memori & Konsol (Bukti Eksperimen)',
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
+                      const Text(
+                        'VOLUME TAMPIL DI LAYAR UI',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.7,
+                          color: AppTheme.inkMuted,
+                        ),
                       ),
-                      const Divider(),
-                      Text('• Jumlah klik tombol: ${m.statelessTapCount}x'),
+                      const SizedBox(height: 4),
                       Text(
-                        '• Nilai variabel di Memori (RAM): ${m.statelessMemoryMl} ml',
-                        key: const Key('stateless_memory_ml'),
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        '$displayedWaterMl / $kTargetHarianMl ml',
+                        key: const Key('stateless_displayed_ml'),
+                        style: const TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.inkPrimary,
+                          letterSpacing: -0.5,
+                          fontFeatures: <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
                       ),
+                      const SizedBox(height: 6),
                       Text(
-                        '• Nilai yang tampil di Card UI atas: ${m.statelessUiDisplayedMl} ml (TETAP)',
+                        'Capaian UI: ${progressPct.toStringAsFixed(0)}% ($filledCups/8 gelas)',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.inkSecondary,
+                        ),
                       ),
+                      const SizedBox(height: 12),
+                      CupSegmentBar(
+                        filledCups: filledCups,
+                        accentColor: const Color(0xFF64748B),
+                      ),
+                      const SizedBox(height: 10),
                       Text(
-                        '• Pemanggilan StatelessWidget.build(): ${m.statelessBuildCount}x (TIDAK BERTAMBAH saat diklik)',
+                        'Siklus build() UI: '
+                        '${ExperimentMetrics.instance.statelessBuildCount}x',
+                        key: const Key('stateless_build_count'),
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          color: AppTheme.inkMuted,
+                        ),
                       ),
                     ],
                   ),
                 ),
-              );
-            },
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(height: 14),
+            const Divider(height: 1),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                ElevatedButton.icon(
+                  key: const Key('stateless_add_250'),
+                  onPressed: () {
+                    memoryBox.waterInMemoryMl += 250;
+                    ExperimentMetrics.instance.recordStatelessTap(250);
+                  },
+                  icon: const Icon(Icons.local_drink_outlined, size: 17),
+                  label: const Text('+250 ml (Gelas)'),
+                ),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    memoryBox.waterInMemoryMl += 500;
+                    ExperimentMetrics.instance.recordStatelessTap(500);
+                  },
+                  icon: const Icon(Icons.water_drop_outlined, size: 17),
+                  label: const Text('+500 ml (Botol)'),
+                ),
+                OutlinedButton.icon(
+                  key: const Key('stateless_reset'),
+                  onPressed: () {
+                    memoryBox.waterInMemoryMl = 0;
+                    ExperimentMetrics.instance.resetStatelessMemory();
+                  },
+                  icon: const Icon(Icons.restart_alt, size: 17),
+                  label: const Text('Reset RAM'),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildBannerInfo(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: const Text(
-        'KONDISI A (StatelessWidget): Widget bersifat immutable (tidak memiliki '
-        'mutable State). Tekan tombol +250 ml sebanyak 5 kali dan amati '
-        'perbedaan antara tampilan Card UI utama vs nilai di Monitor Memori/Debug Console.',
-        style: TextStyle(fontSize: 12.5),
-      ),
+  Widget _buildDiagnosticsColumn() {
+    return AnimatedBuilder(
+      animation: ExperimentMetrics.instance,
+      builder: (BuildContext context, Widget? child) {
+        final ExperimentMetrics m = ExperimentMetrics.instance;
+        final bool outOfSync = m.statelessMemoryMl != m.statelessUiDisplayedMl;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: TelemetryTile(
+                    label: 'Interaksi Klik',
+                    value: '${m.statelessTapCount}x',
+                    caption: 'Event onPressed diterima',
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TelemetryTile(
+                    label: 'Data di Memori RAM',
+                    value: '${m.statelessMemoryMl} ml',
+                    valueKey: const Key('stateless_memory_ml'),
+                    caption: outOfSync
+                        ? 'Garis oranye pada gelas'
+                        : 'Sama dengan nilai awal',
+                    highlightWarning: outOfSync,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: TelemetryTile(
+                    label: 'Tampilan Layar UI',
+                    value: '${m.statelessUiDisplayedMl} ml',
+                    caption: 'Tidak berubah (statis)',
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TelemetryTile(
+                    label: 'Total build()',
+                    value: '${m.statelessBuildCount}x',
+                    caption: 'Tidak dipicu saat klik',
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            TerminalLogConsole(
+              logs: m.logs,
+              height: 170,
+              title: 'debug_console — Kondisi A (Stateless)',
+            ),
+          ],
+        );
+      },
     );
   }
 }
